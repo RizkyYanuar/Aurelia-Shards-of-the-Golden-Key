@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://ih47vbc7x5vv"]
+[gd_scene load_steps=9 format=3 uid="uid://ih47vbc7x5vv"]
 
 [ext_resource type="PackedScene" path="res://Scenes/mob_room.tscn" id="1_0r7pj"]
 [ext_resource type="Script" path="res://Scenes/Levels/PlayerController.cs" id="2_lt8ct"]
-[ext_resource type="PackedScene" uid="uid://b418v4s4bah50" path="res://Scenes/lantai_batu.tscn" id="3_tile"]
+[ext_resource type="PackedScene" path="res://Scenes/corridor.tscn" id="3_corridor"]
 [ext_resource type="Script" path="res://Scenes/Levels/CameraController.cs" id="4_camera"]
+[ext_resource type="Script" path="res://Scenes/ConnectorSnap.cs" id="5_snap"]
 
 [sub_resource type="Environment" id="Environment_715uw"]
 
@@ -13,8 +14,33 @@
 
 [node name="Floor1Test" type="Node3D"]
 
-[node name="ExitLanding" parent="." instance=ExtResource("3_tile")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+[node name="Corridor" parent="." instance=ExtResource("3_corridor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="CorridorLight" type="OmniLight3D" parent="Corridor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -6)
+light_color = Color(1, 0.65, 0.36, 1)
+light_energy = 2.2
+shadow_enabled = true
+omni_range = 9.0
+
+[node name="MobRoom2" parent="." instance=ExtResource("1_0r7pj")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, -12)
+
+[node name="EntryLight" type="OmniLight3D" parent="MobRoom2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 4, 1.2)
+light_color = Color(1, 0.666667, 0.333333, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 8.0
+omni_attenuation = 1.5
+
+[node name="ConnectorSnap" type="Node" parent="." node_paths=PackedStringArray("FixedModule", "MovingModule")]
+script = ExtResource("5_snap")
+FixedModule = NodePath("../Corridor")
+FixedPort = 5
+MovingModule = NodePath("../MobRoom2")
+MovingPort = 0
 
 [node name="MobRoom" parent="." instance=ExtResource("1_0r7pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)

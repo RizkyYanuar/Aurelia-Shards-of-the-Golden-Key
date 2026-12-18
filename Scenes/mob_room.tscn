@@ -1,9 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://cll1gpbf5k2ym"]
+[gd_scene load_steps=12 format=3 uid="uid://dk7rucpnutihb"]
 
 [ext_resource type="PackedScene" uid="uid://daxhoixuvn14x" path="res://Scenes/pintu_ruangan.tscn" id="2_gog4d"]
-[ext_resource type="MeshLibrary" uid="uid://bkvulbeij4rpw" path="res://assets/models/env/env_library.tres" id="5_en5hd"]
+[ext_resource type="Script" path="res://Scenes/MobRoomGenerator.cs" id="3_gen"]
+[ext_resource type="MeshLibrary" uid="uid://dtgjysyhpq2p4" path="res://assets/models/env/mob_visual.tres" id="5_en5hd"]
+
+[sub_resource type="BoxShape3D" id="Box_Floor"]
+size = Vector3(48, 0.3, 48)
+
+[sub_resource type="BoxShape3D" id="Box_Ceiling"]
+size = Vector3(48, 0.3, 48)
+
+[sub_resource type="BoxShape3D" id="Box_Left"]
+size = Vector3(0.5, 9, 48)
+
+[sub_resource type="BoxShape3D" id="Box_Right"]
+size = Vector3(0.5, 9, 48)
+
+[sub_resource type="BoxShape3D" id="Box_Back"]
+size = Vector3(48, 9, 0.5)
+
+[sub_resource type="BoxShape3D" id="Box_FrontLeft"]
+size = Vector3(24, 9, 0.5)
+
+[sub_resource type="BoxShape3D" id="Box_FrontRight"]
+size = Vector3(20, 9, 0.5)
+
+[sub_resource type="BoxShape3D" id="Box_FrontTop"]
+size = Vector3(4, 4.5, 0.5)
 
 [node name="MobRoom" type="Node3D"]
+script = ExtResource("3_gen")
 
 [node name="GridMapLantai" type="GridMap" parent="."]
 mesh_library = ExtResource("5_en5hd")
@@ -25,9 +51,44 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
-[node name="GridMapPintu" type="GridMap" parent="."]
-mesh_library = ExtResource("5_en5hd")
-cell_size = Vector3(4, 4, 4)
+[node name="RoomCollision" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 24)
+shape = SubResource("Box_Floor")
+
+[node name="Ceiling" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.85, 24)
+shape = SubResource("Box_Ceiling")
+
+[node name="Left" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4.5, 24)
+shape = SubResource("Box_Left")
+
+[node name="Right" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4.5, 24)
+shape = SubResource("Box_Right")
+
+[node name="Back" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 48)
+shape = SubResource("Box_Back")
+
+[node name="FrontLeft" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.5, 0)
+shape = SubResource("Box_FrontLeft")
+
+[node name="FrontRight" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4.5, 0)
+shape = SubResource("Box_FrontRight")
+
+[node name="FrontTop" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6.75, 0)
+shape = SubResource("Box_FrontTop")
 
 [node name="pintu_ruangan" parent="." instance=ExtResource("2_gog4d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Connectors" type="Node3D" parent="."]
+
+[node name="NorthConnector" type="Marker3D" parent="Connectors"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
