@@ -12,6 +12,7 @@
 [node name="Floor1Test" type="Node3D"]
 
 [node name="WallWithDoor" parent="." instance=ExtResource("1_0r7pj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="WallWithDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 4, 1.2)
@@ -31,7 +32,7 @@ light_energy = 0.7
 shadow_enabled = true
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 40)
 script = ExtResource("2_lt8ct")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
