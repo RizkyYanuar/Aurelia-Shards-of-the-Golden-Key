@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://cll1gpbf5k2ym"]
+[gd_scene load_steps=3 format=3 uid="uid://cvts786c06xn4"]
 
 [ext_resource type="PackedScene" uid="uid://da44jnambwo5a" path="res://blender_env/exports/pintu_ruangan.glb" id="2_gog4d"]
 [ext_resource type="MeshLibrary" uid="uid://bkvulbeij4rpw" path="res://assets/models/env/env_library.tres" id="5_en5hd"]

@@ -1,7 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://ih47vbc7x5vv"]
+[gd_scene load_steps=8 format=3 uid="uid://ih47vbc7x5vv"]
 
-[ext_resource type="PackedScene" uid="uid://cll1gpbf5k2ym" path="res://Scenes/wall_with_door.tscn" id="1_0r7pj"]
+[ext_resource type="PackedScene" path="res://Scenes/mob_room.tscn" id="1_0r7pj"]
 [ext_resource type="Script" path="res://Scenes/Levels/PlayerController.cs" id="2_lt8ct"]
+[ext_resource type="PackedScene" uid="uid://b418v4s4bah50" path="res://Scenes/lantai_batu.tscn" id="3_tile"]
+[ext_resource type="Script" path="res://Scenes/Levels/CameraController.cs" id="4_camera"]
 
 [sub_resource type="Environment" id="Environment_715uw"]
 
@@ -11,10 +13,13 @@
 
 [node name="Floor1Test" type="Node3D"]
 
-[node name="WallWithDoor" parent="." instance=ExtResource("1_0r7pj")]
+[node name="ExitLanding" parent="." instance=ExtResource("3_tile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="MobRoom" parent="." instance=ExtResource("1_0r7pj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="WallWithDoor"]
+[node name="OmniLight3D" type="OmniLight3D" parent="MobRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 4, 1.2)
 light_color = Color(1, 0.666667, 0.333333, 1)
 light_energy = 2.0
@@ -42,8 +47,10 @@ shape = SubResource("CapsuleShape3D_cp2en")
 mesh = SubResource("CapsuleMesh_2mg6k")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 0.975897, 0.21823, 0, -0.21823, 0.975897, 0, 0.65, 0)
 spring_length = 4.5
+margin = 0.12
+script = ExtResource("4_camera")
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D/SpringArm3D"]
 current = true

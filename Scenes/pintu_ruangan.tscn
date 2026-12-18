@@ -1,5 +1,33 @@
-[gd_scene load_steps=2 format=3 uid="uid://daxhoixuvn14x"]
+[gd_scene load_steps=4 format=3 uid="uid://daxhoixuvn14x"]
 
 [ext_resource type="PackedScene" uid="uid://da44jnambwo5a" path="res://blender_env/exports/pintu_ruangan.glb" id="1_2r7ng"]
+[ext_resource type="Script" path="res://Scenes/DoorController.cs" id="2_door"]
+
+[sub_resource type="BoxShape3D" id="Box_zone"]
+size = Vector3(3, 2.5, 4.4)
 
 [node name="pintu_ruangan" instance=ExtResource("1_2r7ng")]
+script = ExtResource("2_door")
+
+[node name="InteractionZone" type="Area3D" parent="." index="4"]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionZone" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("Box_zone")
+
+[node name="HUD" type="CanvasLayer" parent="." index="5"]
+
+[node name="Prompt" type="Label" parent="HUD" index="0"]
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.8
+anchor_right = 0.5
+anchor_bottom = 0.8
+offset_left = -180.0
+offset_right = 180.0
+theme_override_colors/font_color = Color(1, 0.86, 0.55, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
