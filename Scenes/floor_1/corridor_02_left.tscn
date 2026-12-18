@@ -1,0 +1,103 @@
+[gd_scene load_steps=12 format=3 uid="uid://cl47djt1ew0kk"]
+
+[ext_resource type="Script" path="res://Scenes/CorridorGenerator.cs" id="1_snnbn"]
+[ext_resource type="MeshLibrary" uid="uid://dtgjysyhpq2p4" path="res://assets/models/env/mob_visual.tres" id="2_p7bs1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ll3fm"]
+size = Vector3(4, 0.3, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j8pa2"]
+size = Vector3(4, 0.3, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jj7k7"]
+size = Vector3(4, 4.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p6y57"]
+size = Vector3(0.5, 4.5, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6o0qu"]
+size = Vector3(4, 0.3, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gx3c0"]
+size = Vector3(4, 0.3, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h1t3k"]
+size = Vector3(4, 4.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4c73c"]
+size = Vector3(4, 4.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6h7fy"]
+size = Vector3(0.5, 4.5, 20)
+
+[node name="Corridor" type="Node3D"]
+transform = Transform3D(-1, 0, 1.19209e-07, 0, 1, 0, -1.19209e-07, 0, -1, 0, 0, -20)
+script = ExtResource("1_snnbn")
+Layout = 2
+LengthTiles = 5
+BranchTiles = 1
+
+[node name="GridMapLantai" type="GridMap" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+mesh_library = ExtResource("2_p7bs1")
+cell_size = Vector3(4, 0.3, 4)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(0, 65535, 0, 983040, 65535, 0, 0, 65534, 0, 983040, 65534, 0, 0, 65533, 0, 983040, 65533, 0, 0, 65532, 0, 983040, 65532, 0, 0, 65531, 0, 983040, 65531, 0, 65535, 65531, 0, 1048575, 65531, 0)
+}
+
+[node name="GridMapDinding" type="GridMap" parent="."]
+mesh_library = ExtResource("2_p7bs1")
+cell_size = Vector3(2, 4.5, 2)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(0, 65526, 1, 65535, 65529, 1048577, 65535, 65531, 1048577, 65535, 65533, 1048577, 65535, 65535, 1048577, 65534, 65528, 1, 65534, 65526, 1, 1, 65527, 1048577, 1, 65529, 1048577, 1, 65531, 1048577, 1, 65533, 1048577, 1, 65535, 1048577)
+}
+
+[node name="CorridorCollision" type="StaticBody3D" parent="."]
+
+[node name="MainFloor" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -10)
+shape = SubResource("BoxShape3D_ll3fm")
+
+[node name="MainCeiling" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, -10)
+shape = SubResource("BoxShape3D_j8pa2")
+
+[node name="End" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -20)
+shape = SubResource("BoxShape3D_jj7k7")
+
+[node name="WestNear" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.25, -8)
+shape = SubResource("BoxShape3D_p6y57")
+
+[node name="WestFloor" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.15, -18)
+shape = SubResource("BoxShape3D_6o0qu")
+
+[node name="WestCeiling" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4.35, -18)
+shape = SubResource("BoxShape3D_gx3c0")
+
+[node name="WestSouth" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.25, -16)
+shape = SubResource("BoxShape3D_h1t3k")
+
+[node name="WestNorth" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.25, -20)
+shape = SubResource("BoxShape3D_4c73c")
+
+[node name="East" type="CollisionShape3D" parent="CorridorCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.25, -10)
+shape = SubResource("BoxShape3D_6h7fy")
+
+[node name="Connectors" type="Node3D" parent="."]
+
+[node name="EntranceConnector" type="Marker3D" parent="Connectors"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="WestConnector" type="Marker3D" parent="Connectors"]
+transform = Transform3D(-8.74228e-08, 0, 1, 0, 1, 0, -1, 0, -8.74228e-08, -6, 0, -18)

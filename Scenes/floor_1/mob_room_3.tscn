@@ -1,0 +1,117 @@
+[gd_scene load_steps=14 format=3 uid="uid://cmytf8qxwj80i"]
+
+[ext_resource type="Script" path="res://Scenes/MobRoomGenerator.cs" id="1_2iupn"]
+[ext_resource type="MeshLibrary" uid="uid://dtgjysyhpq2p4" path="res://assets/models/env/mob_visual.tres" id="2_p1awp"]
+[ext_resource type="PackedScene" uid="uid://daxhoixuvn14x" path="res://Scenes/pintu_ruangan.tscn" id="3_4qkds"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hu4pl"]
+size = Vector3(48, 0.3, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e8lyo"]
+size = Vector3(48, 0.3, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ggua0"]
+size = Vector3(0.5, 9, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6taft"]
+size = Vector3(0.5, 9, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f4nli"]
+size = Vector3(20, 9, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_owxg4"]
+size = Vector3(24, 9, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l8u3q"]
+size = Vector3(4, 4.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pkqpf"]
+size = Vector3(20, 9, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptoro"]
+size = Vector3(24, 9, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hrmwu"]
+size = Vector3(4, 4.5, 0.5)
+
+[node name="MobRoom" type="Node3D"]
+script = ExtResource("1_2iupn")
+NorthIndex = 5
+SouthEnabled = true
+SouthIndex = 5
+
+[node name="GridMapLantai" type="GridMap" parent="."]
+mesh_library = ExtResource("2_p1awp")
+cell_size = Vector3(4, 0.3, 4)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65530, 0, 0, 2031610, 0, 0, 65530, 1, 0, 2031610, 1, 0, 65530, 2, 0, 2031610, 2, 0, 65530, 3, 0, 2031610, 3, 0, 65530, 4, 0, 2031610, 4, 0, 65530, 5, 0, 2031610, 5, 0, 65530, 6, 0, 2031610, 6, 0, 65530, 7, 0, 2031610, 7, 0, 65530, 8, 0, 2031610, 8, 0, 65530, 9, 0, 2031610, 9, 0, 65530, 10, 0, 2031610, 10, 0, 65530, 11, 0, 2031610, 11, 0, 65531, 0, 1048576, 2031611, 0, 0, 65531, 1, 0, 2031611, 1, 0, 65531, 2, 0, 2031611, 2, 0, 65531, 3, 0, 2031611, 3, 0, 65531, 4, 0, 2031611, 4, 0, 65531, 5, 0, 2031611, 5, 0, 65531, 6, 0, 2031611, 6, 0, 65531, 7, 0, 2031611, 7, 0, 65531, 8, 0, 2031611, 8, 0, 65531, 9, 0, 2031611, 9, 0, 65531, 10, 0, 2031611, 10, 0, 65531, 11, 0, 2031611, 11, 0, 65532, 0, 1048576, 2031612, 0, 0, 65532, 1, 0, 2031612, 1, 0, 65532, 2, 0, 2031612, 2, 0, 65532, 3, 0, 2031612, 3, 0, 65532, 4, 0, 2031612, 4, 0, 65532, 5, 0, 2031612, 5, 0, 65532, 6, 0, 2031612, 6, 0, 65532, 7, 0, 2031612, 7, 0, 65532, 8, 0, 2031612, 8, 0, 65532, 9, 0, 2031612, 9, 0, 65532, 10, 0, 2031612, 10, 0, 65532, 11, 0, 2031612, 11, 0, 65533, 0, 1048576, 2031613, 0, 0, 65533, 1, 0, 2031613, 1, 0, 65533, 2, 0, 2031613, 2, 0, 65533, 3, 0, 2031613, 3, 0, 65533, 4, 0, 2031613, 4, 0, 65533, 5, 0, 2031613, 5, 0, 65533, 6, 0, 2031613, 6, 0, 65533, 7, 0, 2031613, 7, 0, 65533, 8, 0, 2031613, 8, 0, 65533, 9, 0, 2031613, 9, 0, 65533, 10, 0, 2031613, 10, 0, 65533, 11, 0, 2031613, 11, 0, 65534, 0, 1048576, 2031614, 0, 0, 65534, 1, 0, 2031614, 1, 0, 65534, 2, 0, 2031614, 2, 0, 65534, 3, 0, 2031614, 3, 0, 65534, 4, 0, 2031614, 4, 0, 65534, 5, 0, 2031614, 5, 0, 65534, 6, 0, 2031614, 6, 0, 65534, 7, 0, 2031614, 7, 0, 65534, 8, 0, 2031614, 8, 0, 65534, 9, 0, 2031614, 9, 0, 65534, 10, 0, 2031614, 10, 0, 65534, 11, 0, 2031614, 11, 0, 65535, 0, 0, 2031615, 0, 0, 65535, 1, 0, 2031615, 1, 0, 65535, 2, 0, 2031615, 2, 0, 65535, 3, 0, 2031615, 3, 0, 65535, 4, 0, 2031615, 4, 0, 65535, 5, 0, 2031615, 5, 0, 65535, 6, 0, 2031615, 6, 0, 65535, 7, 0, 2031615, 7, 0, 65535, 8, 0, 2031615, 8, 0, 65535, 9, 0, 2031615, 9, 0, 65535, 10, 0, 2031615, 10, 0, 65535, 11, 0, 2031615, 11, 0, 0, 0, 1048576, 1966080, 0, 0, 0, 1, 0, 1966080, 1, 0, 0, 2, 0, 1966080, 2, 0, 0, 3, 0, 1966080, 3, 0, 0, 4, 0, 1966080, 4, 0, 0, 5, 0, 1966080, 5, 0, 0, 6, 0, 1966080, 6, 0, 0, 7, 0, 1966080, 7, 0, 0, 8, 0, 1966080, 8, 0, 0, 9, 0, 1966080, 9, 0, 0, 10, 0, 1966080, 10, 0, 0, 11, 0, 1966080, 11, 0, 1, 0, 1048576, 1966081, 0, 0, 1, 1, 0, 1966081, 1, 0, 1, 2, 0, 1966081, 2, 0, 1, 3, 0, 1966081, 3, 0, 1, 4, 0, 1966081, 4, 0, 1, 5, 0, 1966081, 5, 0, 1, 6, 0, 1966081, 6, 0, 1, 7, 0, 1966081, 7, 0, 1, 8, 0, 1966081, 8, 0, 1, 9, 0, 1966081, 9, 0, 1, 10, 0, 1966081, 10, 0, 1, 11, 0, 1966081, 11, 0, 2, 0, 1048576, 1966082, 0, 0, 2, 1, 0, 1966082, 1, 0, 2, 2, 0, 1966082, 2, 0, 2, 3, 0, 1966082, 3, 0, 2, 4, 0, 1966082, 4, 0, 2, 5, 0, 1966082, 5, 0, 2, 6, 0, 1966082, 6, 0, 2, 7, 0, 1966082, 7, 0, 2, 8, 0, 1966082, 8, 0, 2, 9, 0, 1966082, 9, 0, 2, 10, 0, 1966082, 10, 0, 2, 11, 0, 1966082, 11, 0, 3, 0, 1048576, 1966083, 0, 0, 3, 1, 0, 1966083, 1, 0, 3, 2, 0, 1966083, 2, 0, 3, 3, 0, 1966083, 3, 0, 3, 4, 0, 1966083, 4, 0, 3, 5, 0, 1966083, 5, 0, 3, 6, 0, 1966083, 6, 0, 3, 7, 0, 1966083, 7, 0, 3, 8, 0, 1966083, 8, 0, 3, 9, 0, 1966083, 9, 0, 3, 10, 0, 1966083, 10, 0, 3, 11, 0, 1966083, 11, 0, 4, 0, 0, 1966084, 0, 0, 4, 1, 0, 1966084, 1, 0, 4, 2, 0, 1966084, 2, 0, 4, 3, 0, 1966084, 3, 0, 4, 4, 0, 1966084, 4, 0, 4, 5, 0, 1966084, 5, 0, 4, 6, 0, 1966084, 6, 0, 4, 7, 0, 1966084, 7, 0, 4, 8, 0, 1966084, 8, 0, 4, 9, 0, 1966084, 9, 0, 4, 10, 0, 1966084, 10, 0, 4, 11, 0, 1966084, 11, 0, 5, 0, 0, 1966085, 0, 0, 5, 1, 0, 1966085, 1, 0, 5, 2, 0, 1966085, 2, 0, 5, 3, 0, 1966085, 3, 0, 5, 4, 0, 1966085, 4, 0, 5, 5, 0, 1966085, 5, 0, 5, 6, 0, 1966085, 6, 0, 5, 7, 0, 1966085, 7, 0, 5, 8, 0, 1966085, 8, 0, 5, 9, 0, 1966085, 9, 0, 5, 10, 0, 1966085, 10, 0, 5, 11, 0, 1966085, 11, 0)
+}
+metadata/_editor_floor_ = Vector3(0, 30, 0)
+
+[node name="GridMapDinding" type="GridMap" parent="."]
+mesh_library = ExtResource("2_p1awp")
+cell_size = Vector3(2, 4.5, 2)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(65525, 0, 1, 65525, 24, 655361, 65527, 0, 1, 65527, 24, 655361, 65529, 0, 1, 65529, 24, 655361, 65531, 0, 1, 65531, 24, 655361, 65533, 0, 1, 65533, 24, 655361, 1, 0, 1, 1, 24, 655361, 3, 0, 1, 3, 24, 655361, 5, 0, 1, 5, 24, 655361, 7, 0, 1, 7, 24, 655361, 9, 0, 1, 9, 24, 655361, 11, 0, 1, 11, 24, 655361, 65524, 1, 1048577, 12, 1, 1441793, 65524, 3, 1048577, 12, 3, 1441793, 65524, 5, 1048577, 12, 5, 1441793, 65524, 7, 1048577, 12, 7, 1441793, 65524, 9, 1048577, 12, 9, 1441793, 65524, 11, 1048577, 12, 11, 1441793, 65524, 13, 1048577, 12, 13, 1441793, 65524, 15, 1048577, 12, 15, 1441793, 65524, 17, 1048577, 12, 17, 1441793, 65524, 19, 1048577, 12, 19, 1441793, 65524, 21, 1048577, 12, 21, 1441793, 65524, 23, 1048577, 12, 23, 1441793, 131061, 0, 655361, 131061, 24, 1, 131063, 0, 655361, 131063, 24, 1, 131065, 0, 655361, 131065, 24, 1, 131067, 0, 655361, 131067, 24, 1, 131069, 0, 655361, 131069, 24, 1, 131071, 0, 1, 131071, 24, 1, 65537, 0, 1, 65537, 24, 1, 65539, 0, 1, 65539, 24, 1, 65541, 0, 1, 65541, 24, 1, 65543, 0, 1, 65543, 24, 1, 65545, 0, 1, 65545, 24, 655361, 65547, 0, 1, 65547, 24, 655361, 131060, 1, 1441793, 65548, 1, 1441793, 131060, 3, 1441793, 65548, 3, 1441793, 131060, 5, 1441793, 65548, 5, 1441793, 131060, 7, 1441793, 65548, 7, 1441793, 131060, 9, 1441793, 65548, 9, 1441793, 131060, 11, 1441793, 65548, 11, 1441793, 131060, 13, 1441793, 65548, 13, 1441793, 131060, 15, 1441793, 65548, 15, 1441793, 131060, 17, 1441793, 65548, 17, 1441793, 131060, 19, 1441793, 65548, 19, 1441793, 131060, 21, 1441793, 65548, 21, 1441793, 131060, 23, 1441793, 65548, 23, 1441793)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="RoomCollision" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 24)
+shape = SubResource("BoxShape3D_hu4pl")
+
+[node name="Ceiling" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.85, 24)
+shape = SubResource("BoxShape3D_e8lyo")
+
+[node name="Left" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4.5, 24)
+shape = SubResource("BoxShape3D_ggua0")
+
+[node name="Right" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4.5, 24)
+shape = SubResource("BoxShape3D_6taft")
+
+[node name="FrontLeft" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4.5, 0)
+shape = SubResource("BoxShape3D_f4nli")
+
+[node name="FrontRight" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, 0)
+shape = SubResource("BoxShape3D_owxg4")
+
+[node name="FrontTop" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 6.75, 0)
+shape = SubResource("BoxShape3D_l8u3q")
+
+[node name="BackLeft" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 4.5, 48)
+shape = SubResource("BoxShape3D_pkqpf")
+
+[node name="BackRight" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, 48)
+shape = SubResource("BoxShape3D_ptoro")
+
+[node name="BackTop" type="CollisionShape3D" parent="RoomCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 6.75, 48)
+shape = SubResource("BoxShape3D_hrmwu")
+
+[node name="pintu_ruangan" parent="." instance=ExtResource("3_4qkds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Connectors" type="Node3D" parent="."]
+
+[node name="NorthConnector" type="Marker3D" parent="Connectors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="SouthConnector" type="Marker3D" parent="Connectors"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2, 0, 48)
+
+[node name="SouthDoor" parent="." instance=ExtResource("3_4qkds")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2, 0, 48)
