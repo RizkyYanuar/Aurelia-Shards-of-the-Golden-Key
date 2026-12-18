@@ -1,9 +1,16 @@
-[gd_scene load_steps=8 format=3 uid="uid://ih47vbc7x5vv"]
+[gd_scene load_steps=15 format=3 uid="uid://ih47vbc7x5vv"]
 
-[ext_resource type="PackedScene" path="res://Scenes/mob_room.tscn" id="1_0r7pj"]
 [ext_resource type="Script" path="res://Scenes/Levels/PlayerController.cs" id="2_lt8ct"]
 [ext_resource type="Script" path="res://Scenes/Levels/CameraController.cs" id="4_camera"]
+[ext_resource type="PackedScene" uid="uid://8s02ryhciqya" path="res://Scenes/floor_1/corridor_02.tscn" id="5_kkghi"]
 [ext_resource type="Script" path="res://Scenes/ConnectorSnap.cs" id="5_snap"]
+[ext_resource type="PackedScene" uid="uid://r3ni7qo4rdk8" path="res://Scenes/floor_1/corridor_2_right.tscn" id="6_3kjwb"]
+[ext_resource type="PackedScene" uid="uid://deurk83agh7nn" path="res://Scenes/floor_1/mob_room_01.tscn" id="6_o7vmm"]
+[ext_resource type="PackedScene" uid="uid://cl47djt1ew0kk" path="res://Scenes/floor_1/corridor_02_left.tscn" id="7_1k6lr"]
+[ext_resource type="PackedScene" uid="uid://b0mm6tghwoulw" path="res://Scenes/floor_1/mob_room_2.tscn" id="8_qdqss"]
+[ext_resource type="PackedScene" uid="uid://cx7yrpct4cw78" path="res://Scenes/floor_1/corridor_01.tscn" id="9_g4by6"]
+[ext_resource type="PackedScene" uid="uid://cmytf8qxwj80i" path="res://Scenes/floor_1/mob_room_3.tscn" id="10_3flqr"]
+[ext_resource type="PackedScene" uid="uid://d150gfcmo2e6c" path="res://Scenes/dinding_menara.tscn" id="11_ndbg6"]
 
 [sub_resource type="Environment" id="Environment_715uw"]
 
@@ -13,19 +20,11 @@
 
 [node name="Floor1Test" type="Node3D"]
 
-[node name="ConnectorSnap" type="Node" parent="."]
+[node name="ConnectorSnap" type="Node" parent="." node_paths=PackedStringArray("FixedModule", "MovingModule")]
 script = ExtResource("5_snap")
-
-[node name="MobRoom" parent="." instance=ExtResource("1_0r7pj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="MobRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 4, 1.2)
-light_color = Color(1, 0.666667, 0.333333, 1)
-light_energy = 2.0
-shadow_enabled = true
-omni_range = 8.0
-omni_attenuation = 1.5
+FixedModule = NodePath("../MobRoom3")
+FixedPort = 1
+MovingModule = NodePath("../Corridor4")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_715uw")
@@ -37,7 +36,7 @@ light_energy = 0.7
 shadow_enabled = true
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 1, 78)
 script = ExtResource("2_lt8ct")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
@@ -54,3 +53,26 @@ script = ExtResource("4_camera")
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D/SpringArm3D"]
 current = true
+
+[node name="Corridor" parent="." instance=ExtResource("5_kkghi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 80)
+
+[node name="Corridor2" parent="." instance=ExtResource("6_3kjwb")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6, 0, 48)
+
+[node name="MobRoom" parent="." instance=ExtResource("6_o7vmm")]
+
+[node name="Corridor3" parent="." instance=ExtResource("7_1k6lr")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -62, 0, 48)
+
+[node name="MobRoom2" parent="." instance=ExtResource("8_qdqss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 0)
+
+[node name="Corridor4" parent="." instance=ExtResource("9_g4by6")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -34, 0, -24)
+
+[node name="MobRoom3" parent="." instance=ExtResource("10_3flqr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -72)
+
+[node name="dinding_menara" parent="." instance=ExtResource("11_ndbg6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 80)
