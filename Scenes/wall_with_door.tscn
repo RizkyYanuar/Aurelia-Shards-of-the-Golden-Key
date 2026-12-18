@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://cll1gpbf5k2ym"]
+
+[ext_resource type="PackedScene" uid="uid://d150gfcmo2e6c" path="res://Scenes/dinding_menara.tscn" id="1_8qris"]
+[ext_resource type="PackedScene" uid="uid://daxhoixuvn14x" path="res://Scenes/pintu_ruangan.tscn" id="2_8000a"]
+[ext_resource type="PackedScene" uid="uid://b418v4s4bah50" path="res://Scenes/lantai_batu.tscn" id="3_xflnp"]
+[ext_resource type="PackedScene" uid="uid://dtf8qfsttuvl4" path="res://Scenes/sudut_lorong.tscn" id="4_dd6rp"]
+
+[node name="WallWithDoor" type="Node3D"]
+
+[node name="dinding_menara" parent="." instance=ExtResource("1_8qris")]
+
+[node name="dinding_menara2" parent="." instance=ExtResource("1_8qris")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="dinding_menara3" parent="." instance=ExtResource("1_8qris")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="dinding_menara4" parent="." instance=ExtResource("1_8qris")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14, 0, 2)
+
+[node name="pintu_ruangan" parent="." instance=ExtResource("2_8000a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="lantai_batu" parent="." instance=ExtResource("3_xflnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
+
+[node name="lantai_batu3" parent="." instance=ExtResource("3_xflnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 2)
+
+[node name="lantai_batu4" parent="." instance=ExtResource("3_xflnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 2)
+
+[node name="lantai_batu2" parent="." instance=ExtResource("3_xflnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="lantai_batu5" parent="." instance=ExtResource("3_xflnp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="sudut_lorong" parent="." instance=ExtResource("4_dd6rp")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4, 0, 0)

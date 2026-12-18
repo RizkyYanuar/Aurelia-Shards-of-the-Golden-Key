@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dtf8qfsttuvl4"]
+
+[ext_resource type="PackedScene" uid="uid://dkmcjk4n0v2ru" path="res://blender_env/exports/sudut_lorong.glb" id="1_b504n"]
+
+[node name="sudut_lorong" instance=ExtResource("1_b504n")]

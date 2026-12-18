@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://ih47vbc7x5vv"]
+
+[ext_resource type="PackedScene" uid="uid://cll1gpbf5k2ym" path="res://Scenes/wall_with_door.tscn" id="1_0r7pj"]
+[ext_resource type="Script" path="res://Scenes/Levels/PlayerController.cs" id="2_lt8ct"]
+
+[sub_resource type="Environment" id="Environment_715uw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cp2en"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2mg6k"]
+
+[node name="Floor1Test" type="Node3D"]
+
+[node name="WallWithDoor" parent="." instance=ExtResource("1_0r7pj")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="WallWithDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 4, 1.2)
+light_color = Color(1, 0.666667, 0.333333, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 8.0
+omni_attenuation = 1.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_715uw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.011547, 0.674758, -0.737949, -0.993903, -0.0886747, -0.0655293, -0.109654, 0.732693, 0.671667, 0, 10, 8)
+light_color = Color(0.803922, 1, 1, 1)
+light_energy = 0.7
+shadow_enabled = true
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 4)
+script = ExtResource("2_lt8ct")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("CapsuleShape3D_cp2en")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+mesh = SubResource("CapsuleMesh_2mg6k")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+spring_length = 4.5
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/SpringArm3D"]
+current = true

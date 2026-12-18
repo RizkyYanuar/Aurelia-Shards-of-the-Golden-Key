@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://b418v4s4bah50"]
+
+[ext_resource type="PackedScene" uid="uid://bh3pl78w351e5" path="res://blender_env/exports/lantai_batu.glb" id="1_iyafx"]
+
+[node name="lantai_batu" instance=ExtResource("1_iyafx")]

@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://d150gfcmo2e6c"]
+
+[ext_resource type="PackedScene" uid="uid://dikkqfjbkyy25" path="res://blender_env/exports/dinding_menara.glb" id="1_4vu5g"]
+
+[node name="dinding_menara" instance=ExtResource("1_4vu5g")]
