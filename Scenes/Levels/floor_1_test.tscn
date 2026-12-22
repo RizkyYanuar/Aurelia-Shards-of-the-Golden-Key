@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://ih47vbc7x5vv"]
+[gd_scene load_steps=16 format=3 uid="uid://ih47vbc7x5vv"]
 
 [ext_resource type="Script" path="res://Scenes/Levels/PlayerController.cs" id="2_lt8ct"]
 [ext_resource type="Script" path="res://Scenes/Levels/CameraController.cs" id="4_camera"]
@@ -11,8 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://cx7yrpct4cw78" path="res://Scenes/floor_1/corridor_01.tscn" id="9_g4by6"]
 [ext_resource type="PackedScene" uid="uid://cmytf8qxwj80i" path="res://Scenes/floor_1/mob_room_3.tscn" id="10_3flqr"]
 [ext_resource type="PackedScene" uid="uid://d150gfcmo2e6c" path="res://Scenes/dinding_menara.tscn" id="11_ndbg6"]
+[ext_resource type="PackedScene" path="res://Scenes/wall_torch.tscn" id="12_torch"]
 
 [sub_resource type="Environment" id="Environment_715uw"]
+ambient_light_source = 2
+ambient_light_color = Color(0.53, 0.61, 0.85, 1)
+ambient_light_energy = 0.42
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cp2en"]
 
@@ -32,7 +36,7 @@ environment = SubResource("Environment_715uw")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.011547, 0.674758, -0.737949, -0.993903, -0.0886747, -0.0655293, -0.109654, 0.732693, 0.671667, 0, 10, 8)
 light_color = Color(0.803922, 1, 1, 1)
-light_energy = 0.7
+light_energy = 0.26
 shadow_enabled = true
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
@@ -57,22 +61,326 @@ current = true
 [node name="Corridor" parent="." instance=ExtResource("5_kkghi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 80)
 
+[node name="Torches" type="Node3D" parent="Corridor"]
+
+[node name="Torch01" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -6)
+
+[node name="Torch02" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -10)
+
+[node name="Torch03" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -18)
+
+[node name="Torch04" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -22)
+
+[node name="Torch05" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -16)
+
+[node name="Torch06" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -10, 0, -12)
+
+[node name="Torch07" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -16)
+
+[node name="Torch08" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 4, 0, -12)
+
+[node name="Torch09" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -16)
+
+[node name="Torch10" parent="Corridor/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 18, 0, -12)
+
 [node name="Corridor2" parent="." instance=ExtResource("6_3kjwb")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6, 0, 48)
 
+[node name="Torches" type="Node3D" parent="Corridor2"]
+
+[node name="Torch01" parent="Corridor2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -2)
+
+[node name="Torch02" parent="Corridor2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -10)
+
+[node name="Torch03" parent="Corridor2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -18)
+
 [node name="MobRoom" parent="." instance=ExtResource("6_o7vmm")]
+
+[node name="Torches" type="Node3D" parent="MobRoom"]
+
+[node name="Torch01" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 6)
+Radius = 12.0
+
+[node name="Torch02" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 18)
+Radius = 12.0
+
+[node name="Torch03" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 30)
+Radius = 12.0
+
+[node name="Torch04" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 42)
+Radius = 12.0
+
+[node name="Torch05" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 6)
+Radius = 12.0
+
+[node name="Torch06" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 18)
+Radius = 12.0
+
+[node name="Torch07" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 30)
+Radius = 12.0
+
+[node name="Torch08" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 42)
+Radius = 12.0
+
+[node name="Torch09" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+Radius = 12.0
+
+[node name="Torch10" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+Radius = 12.0
+
+[node name="Torch11" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+Radius = 12.0
+
+[node name="Torch12" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 0)
+Radius = 12.0
+
+[node name="Torch13" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+Radius = 12.0
+
+[node name="Torch14" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -18, 0, 48)
+Radius = 12.0
+
+[node name="Torch15" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 6, 0, 48)
+Radius = 12.0
+
+[node name="Torch16" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 18, 0, 48)
+Radius = 12.0
+
+[node name="Torch17" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -10, 0, 48)
+Radius = 12.0
+
+[node name="Torch18" parent="MobRoom/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -2, 0, 48)
+Radius = 12.0
 
 [node name="Corridor3" parent="." instance=ExtResource("7_1k6lr")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -62, 0, 48)
 
+[node name="Torches" type="Node3D" parent="Corridor3"]
+
+[node name="Torch01" parent="Corridor3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -2)
+
+[node name="Torch02" parent="Corridor3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -10)
+
+[node name="Torch03" parent="Corridor3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -18)
+
 [node name="MobRoom2" parent="." instance=ExtResource("8_qdqss")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 0)
+
+[node name="Torches" type="Node3D" parent="MobRoom2"]
+
+[node name="Torch01" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 6)
+Radius = 12.0
+
+[node name="Torch02" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 18)
+Radius = 12.0
+
+[node name="Torch03" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 30)
+Radius = 12.0
+
+[node name="Torch04" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 42)
+Radius = 12.0
+
+[node name="Torch05" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 6)
+Radius = 12.0
+
+[node name="Torch06" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 18)
+Radius = 12.0
+
+[node name="Torch07" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 30)
+Radius = 12.0
+
+[node name="Torch08" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 42)
+Radius = 12.0
+
+[node name="Torch09" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+Radius = 12.0
+
+[node name="Torch10" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+Radius = 12.0
+
+[node name="Torch11" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+Radius = 12.0
+
+[node name="Torch12" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 0)
+Radius = 12.0
+
+[node name="Torch13" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -18, 0, 48)
+Radius = 12.0
+
+[node name="Torch14" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6, 0, 48)
+Radius = 12.0
+
+[node name="Torch15" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 6, 0, 48)
+Radius = 12.0
+
+[node name="Torch16" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 18, 0, 48)
+Radius = 12.0
+
+[node name="Torch17" parent="MobRoom2/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 14, 0, 48)
+Radius = 12.0
 
 [node name="Corridor4" parent="." instance=ExtResource("9_g4by6")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -34, 0, -24)
 
+[node name="Torches" type="Node3D" parent="Corridor4"]
+
+[node name="Torch01" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -6)
+
+[node name="Torch02" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -14)
+
+[node name="Torch03" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -22)
+
+[node name="Torch04" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -30)
+
+[node name="Torch05" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -38)
+
+[node name="Torch06" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -46)
+
+[node name="Torch07" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -54)
+
+[node name="Torch08" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -62)
+
+[node name="Torch09" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, -70)
+
+[node name="Torch10" parent="Corridor4/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, -78)
+
 [node name="MobRoom3" parent="." instance=ExtResource("10_3flqr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -72)
+
+[node name="Torches" type="Node3D" parent="MobRoom3"]
+
+[node name="Torch01" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 6)
+Radius = 12.0
+
+[node name="Torch02" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 18)
+Radius = 12.0
+
+[node name="Torch03" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 30)
+Radius = 12.0
+
+[node name="Torch04" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -24, 0, 42)
+Radius = 12.0
+
+[node name="Torch05" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 6)
+Radius = 12.0
+
+[node name="Torch06" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 18)
+Radius = 12.0
+
+[node name="Torch07" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 30)
+Radius = 12.0
+
+[node name="Torch08" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 24, 0, 42)
+Radius = 12.0
+
+[node name="Torch09" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+Radius = 12.0
+
+[node name="Torch10" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+Radius = 12.0
+
+[node name="Torch11" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+Radius = 12.0
+
+[node name="Torch12" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 0)
+Radius = 12.0
+
+[node name="Torch13" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+Radius = 12.0
+
+[node name="Torch14" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -18, 0, 48)
+Radius = 12.0
+
+[node name="Torch15" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -6, 0, 48)
+Radius = 12.0
+
+[node name="Torch16" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 6, 0, 48)
+Radius = 12.0
+
+[node name="Torch17" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 18, 0, 48)
+Radius = 12.0
+
+[node name="Torch18" parent="MobRoom3/Torches" instance=ExtResource("12_torch")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2, 0, 48)
+Radius = 12.0
 
 [node name="dinding_menara" parent="." instance=ExtResource("11_ndbg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 80)

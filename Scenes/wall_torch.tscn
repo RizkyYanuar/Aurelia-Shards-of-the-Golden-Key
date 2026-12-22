@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scenes/WallTorch.cs" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/enviroment/obor_dinding.glb" id="2_model"]
+
+[sub_resource type="StandardMaterial3D" id="Ember"]
+shading_mode = 0
+transparency = 1
+blend_mode = 1
+albedo_color = Color(1, 0.42, 0.08, 0.85)
+
+[sub_resource type="BoxMesh" id="SparkMesh"]
+size = Vector3(0.65, 1.5, 0.65)
+
+[node name="WallTorch" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+position = Vector3(0, 1.2, 0.215)
+
+[node name="Firelight" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.21, 0.83)
+light_color = Color(1, 0.52, 0.21, 1)
+light_energy = 4.2
+omni_range = 9.0
+omni_attenuation = 1.35
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_shadow = 12.0
+distance_fade_length = 8.0
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+visibility_range_end = 20.0
+position = Vector3(0, 3.32, 0.7)
+mesh = SubResource("SparkMesh")
+amount = 7
+lifetime = 0.85
+randomness = 0.6
+direction = Vector3(0, 1, 0)
+spread = 17.0
+gravity = Vector3(0.04, 0.1, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 0.9
+scale_amount_min = 0.008
+scale_amount_max = 0.021
+material_override = SubResource("Ember")
+cast_shadow = 0
