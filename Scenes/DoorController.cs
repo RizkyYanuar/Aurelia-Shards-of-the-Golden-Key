@@ -27,7 +27,7 @@ public partial class DoorController : Node3D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		_prompt.Visible = !_moving && IsInstanceValid(_player);
+		_prompt.Visible = !_moving && IsInstanceValid(_player) && _player.Health > 0;
 		if (!_prompt.Visible)
 			return;
 

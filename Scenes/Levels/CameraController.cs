@@ -4,6 +4,8 @@ public partial class CameraController : SpringArm3D
 {
 	[Export] public float Sensitivity = 0.003f;
 	private bool _dragging;
+	[Signal] public delegate void LockChangedEventHandler();
+	public bool Locked { get; private set; }
 	private Input.MouseModeEnum _previousMode;
 
 	public override void _Ready()
@@ -13,10 +15,28 @@ public partial class CameraController : SpringArm3D
 
 	public override void _Input(InputEvent input)
 	{
-		if (input is InputEventMouseButton button)
+		if (GetParent<PlayerController>().Health <= 0) return;
+		if (input is InputEventKey { Pressed: true, Echo: false } key)
+		{
+			if (key.Keycode == Key.Shift && key.Location == KeyLocation.Left)
+			{
+				if (Locked) ReleaseMouse();
+				else
+				{
+					if (!_dragging) _previousMode = Input.MouseMode;
+					_dragging = false;
+					Locked = true;
+					Input.MouseMode = Input.MouseModeEnum.Captured;
+					EmitSignal(SignalName.LockChanged);
+				}
+			}
+			else if (key.Keycode == Key.Escape) ReleaseMouse();
+		}
+		else if (input is InputEventMouseButton button)
 		{
 			if (button.ButtonIndex == MouseButton.Right)
 			{
+				if (Locked) return;
 				if (button.Pressed && !_dragging)
 				{
 					_previousMode = Input.MouseMode;
@@ -32,7 +52,7 @@ public partial class CameraController : SpringArm3D
 				SpringLength = Mathf.Clamp(SpringLength + step, 1.5f, 6f);
 			}
 		}
-		else if (_dragging && input is InputEventMouseMotion motion)
+		else if ((_dragging || Locked) && input is InputEventMouseMotion motion)
 		{
 			float pitch = Mathf.Clamp(Rotation.X - motion.Relative.Y * Sensitivity,
 				Mathf.DegToRad(-60), Mathf.DegToRad(15));
@@ -47,9 +67,18 @@ public partial class CameraController : SpringArm3D
 		Input.MouseMode = _previousMode;
 	}
 
+	public void ReleaseMouse()
+	{
+		StopDrag();
+		if (!Locked) return;
+		Locked = false;
+		Input.MouseMode = _previousMode;
+		if (IsInsideTree()) EmitSignal(SignalName.LockChanged);
+	}
+
 	public override void _Notification(int what)
 	{
 		if (what == NotificationApplicationFocusOut || what == NotificationExitTree)
-			StopDrag();
+			ReleaseMouse();
 	}
 }
