@@ -21,6 +21,11 @@ project/assembly_name="Aurelia- Shards of The Golden Key"
 
 [input]
 
+sprint={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":81,"unicode":113)]
+}
+
 interact={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"physical_keycode":69,"unicode":101)]

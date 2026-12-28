@@ -3,6 +3,9 @@ using Godot;
 public partial class PlayerController : CharacterBody3D
 {
 	[Export] public float Speed = 6.0f;
+	[Export] public float SprintSpeed = 10.0f;
+	[Export(PropertyHint.Range, "0.05,0.5,0.01")] public float SprintTransition = 0.16f;
+	private float _sprintWeight;
 	[Export] public float Gravity = 19.6f;
 	private CameraController _arm;
 	private Node3D _facing;
@@ -58,8 +61,13 @@ public partial class PlayerController : CharacterBody3D
 		var graph = new AnimationNodeBlendTree();
 		graph.AddNode("Idle", new AnimationNodeAnimation { Animation = "Idle" });
 		graph.AddNode("Walk", new AnimationNodeAnimation { Animation = "Walk" });
+		graph.AddNode("Run", new AnimationNodeAnimation { Animation = "Sprint/Run" });
+		// Match foot contact phases when switching gait, including during a swing.
+		graph.AddNode("Gait", new AnimationNodeBlend2 { Sync = true });
+		graph.ConnectNode("Gait", 0, "Walk");
+		graph.ConnectNode("Gait", 1, "Run");
 		graph.AddNode("Stride", new AnimationNodeTimeScale());
-		graph.ConnectNode("Stride", 0, "Walk");
+		graph.ConnectNode("Stride", 0, "Gait");
 		graph.AddNode("Movement", new AnimationNodeBlend2());
 		graph.ConnectNode("Movement", 0, "Idle");
 		graph.ConnectNode("Movement", 1, "Stride");
@@ -84,7 +92,6 @@ public partial class PlayerController : CharacterBody3D
 		_tree = new AnimationTree { Name = "AnimationTree", TreeRoot = graph };
 		knight.AddChild(_tree);
 		_tree.AnimPlayer = "../AnimationPlayer";
-		_tree.Set("parameters/Stride/scale", 1.6f);
 		_tree.Set("parameters/AttackSpeed/scale", AttackSpeed);
 		_tree.CallbackModeProcess = AnimationMixer.AnimationCallbackModeProcess.Manual;
 		_tree.Active = true;
@@ -122,16 +129,12 @@ public partial class PlayerController : CharacterBody3D
 
 		Vector3 direction = new Vector3(inputDir.X, 0, inputDir.Y)
 			.Rotated(Vector3.Up, _arm.GlobalRotation.Y);
-		if (direction != Vector3.Zero)
-		{
-			velocity.X = direction.X * Speed;
-			velocity.Z = direction.Z * Speed;
-		}
-		else
-		{
-			velocity.X = Mathf.MoveToward(velocity.X, 0, Speed);
-			velocity.Z = Mathf.MoveToward(velocity.Z, 0, Speed);
-		}
+		bool sprint = direction != Vector3.Zero && Input.IsActionPressed("sprint");
+		_sprintWeight = Mathf.MoveToward(_sprintWeight, sprint ? 1f : 0f,
+			(float)delta / SprintTransition);
+		float speed = Mathf.Lerp(Speed, SprintSpeed, Mathf.SmoothStep(0, 1, _sprintWeight));
+		velocity.X = direction.X * speed;
+		velocity.Z = direction.Z * speed;
 
 		Velocity = velocity;
 		MoveAndSlide();
@@ -146,7 +149,11 @@ public partial class PlayerController : CharacterBody3D
 		}
 
 		Vector3 motion = GetRealVelocity();
-		bool walking = new Vector2(motion.X, motion.Z).LengthSquared() > 0.01f;
+		float actualSpeed = new Vector2(motion.X, motion.Z).Length();
+		bool walking = actualSpeed > 0.1f;
+		float gait = Mathf.Clamp((actualSpeed - Speed) / Mathf.Max(0.01f, SprintSpeed - Speed), 0, 1);
+		_tree.Set("parameters/Gait/blend_amount", gait);
+		_tree.Set("parameters/Stride/scale", Mathf.Lerp(1.6f, 2.12f, gait));
 		_walkWeight = Mathf.MoveToward(_walkWeight, walking ? 1f : 0f, (float)delta / 0.14f);
 		_tree.Set("parameters/Movement/blend_amount", Mathf.SmoothStep(0, 1, _walkWeight));
 		if (_attackRequested)
