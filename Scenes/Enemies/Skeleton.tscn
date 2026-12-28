@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://ddraf0yb1qvge"]
 
 [ext_resource type="Script" path="res://Scenes/Combat/EnemyBody.cs" id="1_enemy"]
 [ext_resource type="PackedScene" uid="uid://cywq0flwlgk6i" path="res://assets/characters/Skeleton.glb" id="2_model"]
-
 [ext_resource type="Script" path="res://Scenes/Combat/MeleeAI.cs" id="3_ai"]
 
 [sub_resource type="CapsuleShape3D" id="Body"]
@@ -15,7 +14,7 @@ collision_mask = 3
 script = ExtResource("1_enemy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.975, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
 shape = SubResource("Body")
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
@@ -23,17 +22,340 @@ shape = SubResource("Body")
 [node name="Skeleton_Root" parent="Model" index="0"]
 visible = false
 
+[node name="Gigi_Atas_1" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, -0.052, 1.622, 0.192)
+
+[node name="Gigi_Atas_2" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, -0.026, 1.622, 0.192)
+
+[node name="Gigi_Atas_3" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.622, 0.192)
+
+[node name="Gigi_Atas_4" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0.026, 1.622, 0.192)
+
+[node name="Gigi_Atas_5" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0.052, 1.622, 0.192)
+
+[node name="Gigi_Bawah_1" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, -0.052, 1.582, 0.182)
+
+[node name="Gigi_Bawah_2" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, -0.026, 1.582, 0.182)
+
+[node name="Gigi_Bawah_3" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.582, 0.182)
+
+[node name="Gigi_Bawah_4" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0.026, 1.582, 0.182)
+
+[node name="Gigi_Bawah_5" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0.052, 1.582, 0.182)
+
+[node name="Ikat_Dahi" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.85, 0.04)
+
+[node name="Mata_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0.062, 1.744, 0.192)
+
+[node name="Mata_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, -0.062, 1.744, 0.192)
+
+[node name="Mulut_Gelap" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.602, 0.15)
+
+[node name="Rahang_Atas" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.645, 0.13)
+
+[node name="Rahang_Bawah" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="15"]
+transform = Transform3D(1, 0, 0, 0, 0.990268, -0.139173, 0, 0.139173, 0.990268, 0, 1.555, 0.12)
+
+[node name="Rongga_Hidung" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="16"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.688, 0.185)
+
+[node name="Rongga_Mata_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="17"]
+transform = Transform3D(0.951057, 0.309017, 0, -0.309017, 0.951057, -7.54979e-08, -2.33301e-08, 7.18028e-08, 1, 0.062, 1.742, 0.175)
+
+[node name="Rongga_Mata_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="18"]
+transform = Transform3D(0.951057, -0.309017, 0, 0.309017, 0.951057, -7.54979e-08, 2.33301e-08, 7.18028e-08, 1, -0.062, 1.742, 0.175)
+
+[node name="Tanduk_Patah_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="19"]
+transform = Transform3D(0.898794, -0.438371, 0, 0.438371, 0.898794, -7.54979e-08, 3.30961e-08, 6.78571e-08, 1, -0.15, 1.94, 0.04)
+
+[node name="Tengkorak_Alis" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="20"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.8, 0.155)
+
+[node name="Tengkorak_Kranium" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="21"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.79, 5.58794e-09)
+
+[node name="Tulang_Pipi_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="22"]
+transform = Transform3D(0.903291, -0.259014, -0.34202, 0.275637, 0.961262, -7.46701e-08, 0.328771, -0.0942734, 0.939693, 0.115, 1.705, 0.135)
+
+[node name="Tulang_Pipi_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="23"]
+transform = Transform3D(0.903291, 0.259014, 0.34202, -0.275637, 0.961262, -7.46701e-08, -0.328771, -0.0942734, 0.939693, -0.115, 1.705, 0.135)
+
+[node name="Perisai_Boss" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="24"]
+transform = Transform3D(0.885139, -0.215565, -0.412384, 0.173649, 0.975224, -0.137059, 0.431711, 0.0497062, 0.900641, -0.539794, 1.05342, 0.283231)
+
+[node name="Perisai_Kayu" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="25"]
+transform = Transform3D(0.885139, -0.412384, 0.215565, 0.173649, -0.137059, -0.975224, 0.431711, 0.900641, -0.0497062, -0.526185, 1.05794, 0.25351)
+
+[node name="Perisai_Rim_Besi" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="26"]
+transform = Transform3D(0.885139, -0.412384, 0.215565, 0.173649, -0.137059, -0.975224, 0.431711, 0.900641, -0.0497062, -0.52, 1.06, 0.24)
+
+[node name="Perisai_Rune" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="27"]
+transform = Transform3D(0.885139, -0.215565, -0.412384, 0.173649, 0.975224, -0.137059, 0.431711, 0.0497062, 0.900641, -0.549691, 1.05013, 0.304846)
+
+[node name="Tangan_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="28"]
+transform = Transform3D(1, -2.08616e-07, -1.49012e-07, 1.19209e-07, 1, -1.49012e-08, -2.98023e-08, -2.98023e-08, 1, -0.45, 0.95, 0.22)
+
+[node name="Ulna_Kiri_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="29"]
+transform = Transform3D(0.978148, 0.135649, -0.157564, -0.207912, 0.63818, -0.741282, 0, 0.757843, 0.652437, -0.42, 1.08, 0.11)
+
+[node name="Ulna_Kiri_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="30"]
+transform = Transform3D(0.978148, 0.135649, -0.157564, -0.207912, 0.63818, -0.741282, 0, 0.757843, 0.652437, -0.399164, 1.17802, 0.226405)
+
+[node name="Ulna_Kiri_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="31"]
+transform = Transform3D(0.978148, 0.135649, -0.157564, -0.207912, 0.63818, -0.741282, 0, 0.757843, 0.652437, -0.440836, 0.981976, -0.00640465)
+
+[node name="Humerus_Kiri_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="32"]
+transform = Transform3D(0.951057, 0.306795, -0.0369933, -0.309017, 0.944217, -0.113853, 1.49012e-07, 0.119712, 0.992809, -0.36, 1.36, -5.58794e-09)
+
+[node name="Humerus_Kiri_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="33"]
+transform = Transform3D(0.951057, 0.306795, -0.0369933, -0.309017, 0.944217, -0.113853, 1.49012e-07, 0.119712, 0.992809, -0.309931, 1.5141, 0.019537)
+
+[node name="Humerus_Kiri_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="34"]
+transform = Transform3D(0.951057, 0.306795, -0.0369933, -0.309017, 0.944217, -0.113853, 1.49012e-07, 0.119712, 0.992809, -0.410069, 1.2059, -0.019537)
+
+[node name="Pauldron_Duri_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="35"]
+transform = Transform3D(0.788011, -0.615661, 0, 0.615662, 0.788011, -1.19209e-07, 1.19209e-07, 8.9407e-08, 1, -0.42, 1.66, 7.86804e-09)
+
+[node name="Pauldron_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="36"]
+transform = Transform3D(0.898794, -0.438371, -5.96046e-08, 0.438371, 0.898794, -1.19209e-07, 1.19209e-07, 5.96046e-08, 1, -0.34, 1.54, 2.62269e-09)
+
+[node name="Kapak_Bilah" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="37"]
+transform = Transform3D(0.914214, 0.405186, -0.00607571, -0.309017, 0.706773, 0.636382, 0.262147, -0.579911, 0.771351, 0.48, 0.9, 0.22)
+
+[node name="Kapak_Duri_Belakang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="38"]
+transform = Transform3D(0.405186, -0.914214, -0.00607571, 0.706773, 0.309017, 0.636382, -0.579911, -0.262147, 0.771351, 0.63959, 1.52104, -0.291116)
+
+[node name="Kapak_Gagang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="39"]
+transform = Transform3D(0.914214, 0.405186, -0.00607571, -0.309017, 0.706773, 0.636382, 0.262147, -0.579911, 0.771351, 0.593452, 1.0979, 0.0576248)
+
+[node name="Kapak_Leher" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="40"]
+transform = Transform3D(0.914214, 0.405186, -0.00607571, -0.309017, 0.706773, 0.636382, 0.262147, -0.579911, 0.771351, 0.804148, 1.46542, -0.243929)
+
+[node name="Kapak_Pommel" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="41"]
+transform = Transform3D(0.914214, 0.405186, -0.00607571, -0.309017, 0.706773, 0.636382, 0.262147, -0.579911, 0.771351, 0.301718, 0.58902, 0.475161)
+
+[node name="Kapak_Rune" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="42"]
+transform = Transform3D(0.914214, 0.405186, -0.00607571, -0.309017, 0.706773, 0.636382, 0.262147, -0.579911, 0.771351, 0.956418, 1.40259, -0.162376)
+
+[node name="Kapak_Ujung" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="43"]
+transform = Transform3D(0.914214, 0.405186, -0.00607571, -0.309017, 0.706773, 0.636382, 0.262147, -0.579911, 0.771351, 0.909497, 1.64918, -0.394706)
+
+[node name="Tangan_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="44"]
+transform = Transform3D(1, 2.08616e-07, 1.49012e-07, -1.19209e-07, 1, -1.49012e-08, 2.98023e-08, -2.98023e-08, 1, 0.46, 0.92, 0.2)
+
+[node name="Ulna_Kanan_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="45"]
+transform = Transform3D(0.978148, -0.147807, 0.14622, 0.207912, 0.695378, -0.687911, 0, 0.703279, 0.710913, 0.43, 1.07, 0.1)
+
+[node name="Ulna_Kanan_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="46"]
+transform = Transform3D(0.978148, -0.147807, 0.14622, 0.207912, 0.695378, -0.687911, 0, 0.703279, 0.710913, 0.407297, 1.17681, 0.208024)
+
+[node name="Ulna_Kanan_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="47"]
+transform = Transform3D(0.978148, -0.147807, 0.14622, 0.207912, 0.695378, -0.687911, 0, 0.703279, 0.710913, 0.452703, 0.96319, -0.00802371)
+
+[node name="Humerus_Kanan_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="48"]
+transform = Transform3D(0.951057, -0.308028, 0.0246952, 0.309017, 0.948015, -0.0760033, -1.04308e-07, 0.0799146, 0.996802, 0.36, 1.36, -5.58794e-09)
+
+[node name="Humerus_Kanan_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="49"]
+transform = Transform3D(0.951057, -0.308028, 0.0246952, 0.309017, 0.948015, -0.0760033, -1.04308e-07, 0.0799146, 0.996802, 0.30973, 1.51472, 0.0130421)
+
+[node name="Humerus_Kanan_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="50"]
+transform = Transform3D(0.951057, -0.308028, 0.0246952, 0.309017, 0.948015, -0.0760033, -1.04308e-07, 0.0799146, 0.996802, 0.41027, 1.20528, -0.0130421)
+
+[node name="Inti_Arwah_Dada" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="51"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.36, 0.02)
+
+[node name="Jubah_Robek" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="52"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, -0.207912, 0, 0.207912, 0.978148, 0, 1.56, -0.16)
+
+[node name="Rusuk_1_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="53"]
+transform = Transform3D(0.879153, 0.18687, -0.438371, -0.207912, 0.978147, -1.2666e-07, 0.428792, 0.0911426, 0.898794, 0.143034, 1.18, 0.05)
+
+[node name="Rusuk_1_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="54"]
+transform = Transform3D(0.879153, -0.18687, 0.438371, 0.207912, 0.978147, -1.2666e-07, -0.428792, 0.0911426, 0.898794, -0.143034, 1.18, 0.05)
+
+[node name="Rusuk_2_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="55"]
+transform = Transform3D(0.879153, 0.18687, -0.438371, -0.207912, 0.978147, -1.2666e-07, 0.428792, 0.0911426, 0.898794, 0.166944, 1.258, 0.05)
+
+[node name="Rusuk_2_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="56"]
+transform = Transform3D(0.879153, -0.18687, 0.438371, 0.207912, 0.978147, -1.2666e-07, -0.428792, 0.0911426, 0.898794, -0.166944, 1.258, 0.05)
+
+[node name="Rusuk_3_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="57"]
+transform = Transform3D(0.879153, 0.18687, -0.438371, -0.207912, 0.978147, -1.2666e-07, 0.428792, 0.0911426, 0.898794, 0.17214, 1.336, 0.05)
+
+[node name="Rusuk_3_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="58"]
+transform = Transform3D(0.879153, -0.18687, 0.438371, 0.207912, 0.978147, -1.2666e-07, -0.428792, 0.0911426, 0.898794, -0.17214, 1.336, 0.05)
+
+[node name="Rusuk_4_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="59"]
+transform = Transform3D(0.879153, 0.18687, -0.438371, -0.207912, 0.978147, -1.2666e-07, 0.428792, 0.0911426, 0.898794, 0.156973, 1.414, 0.05)
+
+[node name="Rusuk_4_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="60"]
+transform = Transform3D(0.879153, -0.18687, 0.438371, 0.207912, 0.978147, -1.2666e-07, -0.428792, 0.0911426, 0.898794, -0.156973, 1.414, 0.05)
+
+[node name="Rusuk_5_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="61"]
+transform = Transform3D(0.879153, 0.18687, -0.438371, -0.207912, 0.978147, -1.2666e-07, 0.428792, 0.0911426, 0.898794, 0.126256, 1.492, 0.05)
+
+[node name="Rusuk_5_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="62"]
+transform = Transform3D(0.879153, -0.18687, 0.438371, 0.207912, 0.978147, -1.2666e-07, -0.428792, 0.0911426, 0.898794, -0.126256, 1.492, 0.05)
+
+[node name="Rusuk_Belakang_1_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="63"]
+transform = Transform3D(0.899667, 0.158636, 0.406737, -0.173648, 0.984808, 1.86265e-08, -0.400557, -0.0706291, 0.913545, 0.129127, 1.18, -0.04)
+
+[node name="Rusuk_Belakang_1_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="64"]
+transform = Transform3D(0.899667, -0.158636, -0.406737, 0.173648, 0.984808, 1.86265e-08, 0.400557, -0.0706291, 0.913545, -0.129127, 1.18, -0.04)
+
+[node name="Rusuk_Belakang_2_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="65"]
+transform = Transform3D(0.899667, 0.158636, 0.406737, -0.173648, 0.984808, 1.86265e-08, -0.400557, -0.0706291, 0.913545, 0.150713, 1.258, -0.04)
+
+[node name="Rusuk_Belakang_2_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="66"]
+transform = Transform3D(0.899667, -0.158636, -0.406737, 0.173648, 0.984808, 1.86265e-08, 0.400557, -0.0706291, 0.913545, -0.150713, 1.258, -0.04)
+
+[node name="Rusuk_Belakang_3_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="67"]
+transform = Transform3D(0.899667, 0.158636, 0.406737, -0.173648, 0.984808, 1.86265e-08, -0.400557, -0.0706291, 0.913545, 0.155405, 1.336, -0.04)
+
+[node name="Rusuk_Belakang_3_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="68"]
+transform = Transform3D(0.899667, -0.158636, -0.406737, 0.173648, 0.984808, 1.86265e-08, 0.400557, -0.0706291, 0.913545, -0.155405, 1.336, -0.04)
+
+[node name="Rusuk_Belakang_4_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="69"]
+transform = Transform3D(0.899667, 0.158636, 0.406737, -0.173648, 0.984808, 1.86265e-08, -0.400557, -0.0706291, 0.913545, 0.141711, 1.414, -0.04)
+
+[node name="Rusuk_Belakang_4_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="70"]
+transform = Transform3D(0.899667, -0.158636, -0.406737, 0.173648, 0.984808, 1.86265e-08, 0.400557, -0.0706291, 0.913545, -0.141711, 1.414, -0.04)
+
+[node name="Rusuk_Belakang_5_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="71"]
+transform = Transform3D(0.899667, 0.158636, 0.406737, -0.173648, 0.984808, 1.86265e-08, -0.400557, -0.0706291, 0.913545, 0.113981, 1.492, -0.04)
+
+[node name="Rusuk_Belakang_5_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="72"]
+transform = Transform3D(0.899667, -0.158636, -0.406737, 0.173648, 0.984808, 1.86265e-08, 0.400557, -0.0706291, 0.913545, -0.113981, 1.492, -0.04)
+
+[node name="Selangka_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="73"]
+transform = Transform3D(0.984808, -0.173648, -7.5904e-09, 0.173648, 0.984808, 4.30473e-08, -4.44089e-16, -4.37114e-08, 1, 0.16, 1.54, 0.08)
+
+[node name="Selangka_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="74"]
+transform = Transform3D(0.984808, 0.173648, 7.5904e-09, -0.173648, 0.984808, 4.30473e-08, 4.44089e-16, -4.37114e-08, 1, -0.16, 1.54, 0.08)
+
+[node name="Sternum" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="75"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.38, 0.135)
+
+[node name="Vertebra_1" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="76"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.04, -0.03)
+
+[node name="Vertebra_2" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="77"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.132, -0.03)
+
+[node name="Vertebra_3" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="78"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.224, -0.03)
+
+[node name="Vertebra_4" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="79"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.316, -0.03)
+
+[node name="Vertebra_5" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="80"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.408, -0.03)
+
+[node name="Vertebra_6" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="81"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.5, -0.03)
+
+[node name="Jari_Kaki_Kiri_1" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="82"]
+transform = Transform3D(0.978148, -1.7196e-06, 0.207914, -1.71045e-06, 1, 1.31388e-07, -0.20791, -2.57162e-07, 0.978147, -0.258001, 0.0349999, 0.2)
+
+[node name="Jari_Kaki_Kiri_2" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="83"]
+transform = Transform3D(0.978148, -1.7196e-06, 0.207914, -1.71045e-06, 1, 1.31388e-07, -0.20791, -2.57162e-07, 0.978147, -0.220001, 0.035, 0.2)
+
+[node name="Jari_Kaki_Kiri_3" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="84"]
+transform = Transform3D(0.978148, -1.7196e-06, 0.207914, -1.71045e-06, 1, 1.31388e-07, -0.20791, -2.57162e-07, 0.978147, -0.182001, 0.035, 0.2)
+
+[node name="Kaki_Dasar_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="85"]
+transform = Transform3D(0.978148, -1.7196e-06, 0.207914, -1.71045e-06, 1, 1.31388e-07, -0.20791, -2.57162e-07, 0.978147, -0.220001, 0.045, 0.0600001)
+
+[node name="Lutut_Kiri" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="86"]
+transform = Transform3D(1, -6.59929e-09, -4.21703e-06, -3.34068e-06, 1, -4.65661e-09, 8.60542e-07, 3.15253e-07, 1, -0.19, 0.53, 0.055)
+
+[node name="Tibia_Kiri_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="87"]
+transform = Transform3D(0.994522, 0.104527, -1.05426e-06, -0.104527, 0.994522, 1.33994e-07, -2.31341e-06, -6.63567e-08, 1, -0.200001, 0.3, -2.58068e-09)
+
+[node name="Tibia_Kiri_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="88"]
+transform = Transform3D(0.994522, 0.104527, -1.05426e-06, -0.104527, 0.994522, 1.33994e-07, -2.31341e-06, -6.63567e-08, 1, -0.177924, 0.510043, -1.65952e-08)
+
+[node name="Tibia_Kiri_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="89"]
+transform = Transform3D(0.994522, 0.104527, -1.05426e-06, -0.104527, 0.994522, 1.33994e-07, -2.31341e-06, -6.63567e-08, 1, -0.222077, 0.0899568, 1.14339e-08)
+
+[node name="Femur_Kiri_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="90"]
+transform = Transform3D(0.994522, 0.104527, -1.07288e-06, -0.104527, 0.994522, 4.19095e-08, -2.30223e-06, 2.89874e-08, 1, -0.17, 0.74, 2.95695e-08)
+
+[node name="Femur_Kiri_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="91"]
+transform = Transform3D(0.994522, 0.104527, -1.07288e-06, -0.104527, 0.994522, 4.19095e-08, -2.30223e-06, 2.89874e-08, 1, -0.149931, 0.930948, 3.51351e-08)
+
+[node name="Femur_Kiri_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="92"]
+transform = Transform3D(0.994522, 0.104527, -1.07288e-06, -0.104527, 0.994522, 4.19095e-08, -2.30223e-06, 2.89874e-08, 1, -0.190069, 0.549052, 2.40039e-08)
+
+[node name="Jari_Kaki_Kanan_1" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="93"]
+transform = Transform3D(0.978148, 1.71959e-06, -0.207914, 1.71045e-06, 1, 1.31388e-07, 0.20791, -2.57162e-07, 0.978147, 0.182001, 0.035, 0.2)
+
+[node name="Jari_Kaki_Kanan_2" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="94"]
+transform = Transform3D(0.978148, 1.71959e-06, -0.207914, 1.71045e-06, 1, 1.31388e-07, 0.20791, -2.57162e-07, 0.978147, 0.220001, 0.035, 0.2)
+
+[node name="Jari_Kaki_Kanan_3" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="95"]
+transform = Transform3D(0.978148, 1.71959e-06, -0.207914, 1.71045e-06, 1, 1.31388e-07, 0.20791, -2.57162e-07, 0.978147, 0.258001, 0.0349999, 0.2)
+
+[node name="Kaki_Dasar_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="96"]
+transform = Transform3D(0.978148, 1.71959e-06, -0.207914, 1.71045e-06, 1, 1.31388e-07, 0.20791, -2.57162e-07, 0.978147, 0.220001, 0.045, 0.06)
+
+[node name="Lutut_Kanan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="97"]
+transform = Transform3D(1, -1.74623e-09, 4.2282e-06, 3.34815e-06, 1, -2.51457e-08, -8.67993e-07, 3.35742e-07, 1, 0.19, 0.53, 0.0550001)
+
+[node name="Tibia_Kanan_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="98"]
+transform = Transform3D(0.994522, -0.104527, 1.06543e-06, 0.104527, 0.994522, 1.34693e-07, 2.30595e-06, -6.58911e-08, 1, 0.200001, 0.3, 8.76982e-09)
+
+[node name="Tibia_Kanan_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="99"]
+transform = Transform3D(0.994522, -0.104527, 1.06543e-06, 0.104527, 0.994522, 1.34693e-07, 2.30595e-06, -6.58911e-08, 1, 0.177924, 0.510043, -5.14638e-09)
+
+[node name="Tibia_Kanan_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="100"]
+transform = Transform3D(0.994522, -0.104527, 1.06543e-06, 0.104527, 0.994522, 1.34693e-07, 2.30595e-06, -6.58911e-08, 1, 0.222077, 0.0899569, 2.2686e-08)
+
+[node name="Femur_Kanan_Batang" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="101"]
+transform = Transform3D(0.994522, -0.104527, 1.08778e-06, 0.104527, 0.994522, 2.98023e-08, 2.29478e-06, 4.20259e-08, 1, 0.17, 0.74, -6.71716e-08)
+
+[node name="Femur_Kanan_Sendi_A" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="102"]
+transform = Transform3D(0.994522, -0.104527, 1.08778e-06, 0.104527, 0.994522, 2.98023e-08, 2.29478e-06, 4.20259e-08, 1, 0.149931, 0.930948, -5.91027e-08)
+
+[node name="Femur_Kanan_Sendi_B" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="103"]
+transform = Transform3D(0.994522, -0.104527, 1.08778e-06, 0.104527, 0.994522, 2.98023e-08, 2.29478e-06, 4.20259e-08, 1, 0.190069, 0.549052, -7.52406e-08)
+
+[node name="Gesper_Arwah" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="104"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.01, 0.13)
+
+[node name="Kain_Depan" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="105"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 0.82, 0.125)
+
+[node name="Pelvis_2" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="106"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 0.96, 0)
+
+[node name="Sabuk_Karat" parent="Model/Skeleton_Root_Rig/Skeleton3D" index="107"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 1.01, 0)
+
 [node name="Health" type="Label3D" parent="."]
-position = Vector3(0, 2.25, 0)
-billboard = 1
-font_size = 38
-pixel_size = 0.0035
-outline_size = 10
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
 visibility_range_end = 14.0
+pixel_size = 0.0035
+billboard = 1
 text = "Skeleton  100/100"
+font_size = 38
+outline_size = 10
 
 [node name="MeleeAI" type="Node" parent="."]
 script = ExtResource("3_ai")
 
 [editable path="Model"]
-
