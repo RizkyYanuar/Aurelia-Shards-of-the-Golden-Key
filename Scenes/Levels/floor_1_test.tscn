@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ih47vbc7x5vv"]
+[gd_scene load_steps=17 format=3 uid="uid://ih47vbc7x5vv"]
 
 [ext_resource type="Script" path="res://Scenes/Levels/PlayerController.cs" id="2_lt8ct"]
 [ext_resource type="Script" path="res://Scenes/Levels/CameraController.cs" id="4_camera"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cmytf8qxwj80i" path="res://Scenes/floor_1/mob_room_3.tscn" id="10_3flqr"]
 [ext_resource type="PackedScene" uid="uid://d150gfcmo2e6c" path="res://Scenes/dinding_menara.tscn" id="11_ndbg6"]
 [ext_resource type="PackedScene" path="res://Scenes/wall_torch.tscn" id="12_torch"]
+[ext_resource type="Script" path="res://Scenes/TorchManager.cs" id="13_manager"]
 
 [sub_resource type="Environment" id="Environment_715uw"]
 ambient_light_source = 2
@@ -23,6 +24,7 @@ ambient_light_energy = 0.42
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2mg6k"]
 
 [node name="Floor1Test" type="Node3D"]
+script = ExtResource("13_manager")
 
 [node name="ConnectorSnap" type="Node" parent="." node_paths=PackedStringArray("FixedModule", "MovingModule")]
 script = ExtResource("5_snap")
