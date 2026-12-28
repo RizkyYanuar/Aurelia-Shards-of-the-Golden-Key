@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Combat/FloorExit.cs" id="1"]
+[ext_resource type="PackedScene" path="res://assets/items/fragmen_kunci.glb" id="2"]
+[ext_resource type="PackedScene" path="res://blender_env/exports/tangga_menara.glb" id="3"]
+
+[ext_resource type="PackedScene" path="res://Scenes/StairEnd.tscn" id="4"]
+
+[node name="FloorExit" type="Node3D"]
+script = ExtResource("1")
+StairScene = ExtResource("3")
+EndRail = ExtResource("4")
+
+[node name="Shard" type="Node3D" parent="."]
+visible = false
+position = Vector3(0, 0.42, -35)
+
+[node name="Model" parent="Shard" instance=ExtResource("2")]
+
+[node name="Glow" type="OmniLight3D" parent="Shard"]
+position = Vector3(0, 0.8, 0)
+light_color = Color(1, 0.63, 0.14, 1)
+light_energy = 4.0
+omni_range = 5.5
+
+[node name="Title" type="Label3D" parent="Shard"]
+position = Vector3(0, 1.9, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.82, 0.32, 1)
+text = "Golden Key Shard"
+outline_size = 10
+
+[node name="Stairs" type="Marker3D" parent="."]
+position = Vector3(0, 0, -39)
+
+[node name="Landing" type="Marker3D" parent="Stairs"]
+position = Vector3(5.84, 5.8, -5.24)
+
+[node name="Beacon" type="OmniLight3D" parent="Stairs"]
+visible = false
+position = Vector3(5.84, 6.5, -5.24)
+light_color = Color(0.54, 0.78, 1, 1)
+light_energy = 4.0
+omni_range = 7.5
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Prompt" type="Label" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.76
+anchor_bottom = 0.76
+offset_left = -240.0
+offset_right = 240.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 21

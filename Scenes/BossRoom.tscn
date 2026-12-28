@@ -1,0 +1,142 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Vestibule.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Arena.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://assets/enviroment/gerbang_boss.glb" id="3"]
+[ext_resource type="Script" path="res://Scenes/Combat/BossRoom.cs" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/wall_torch.tscn" id="5"]
+
+[sub_resource type="BoxShape3D" id="Block"]
+size = Vector3(4, 4.5, 0.48)
+
+[sub_resource type="BoxShape3D" id="Zone"]
+size = Vector3(5, 3, 4)
+
+[node name="BossRoom" type="Node3D"]
+script = ExtResource("4")
+
+[node name="Connectors" type="Node3D" parent="."]
+
+[node name="EntranceConnector" type="Marker3D" parent="Connectors"]
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Vestibule" parent="." instance=ExtResource("1")]
+position = Vector3(-2, 0, -12)
+
+[node name="Arena" parent="." instance=ExtResource("2")]
+position = Vector3(-2, 0, -48)
+
+[node name="BossSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0, -32)
+
+[node name="Gate" type="Node3D" parent="."]
+position = Vector3(0, 0, -11.54)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Art" parent="Gate" instance=ExtResource("3")]
+
+[node name="Panel" type="Node3D" parent="Gate"]
+
+[node name="Barrier" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Barrier"]
+position = Vector3(0, 2.25, -11.45)
+shape = SubResource("Block")
+
+[node name="Interaction" type="Area3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Interaction"]
+position = Vector3(0, 1.5, -9.4)
+shape = SubResource("Zone")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Prompt" type="Label" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.77
+anchor_bottom = 0.77
+offset_left = -240.0
+offset_right = 240.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 21
+
+[node name="Torches" type="Node3D" parent="."]
+
+[node name="Torch1" parent="Torches" instance=ExtResource("5")]
+position = Vector3(-4, 0, -12)
+rotation = Vector3(0, 0, 0)
+Radius = 12.0
+
+[node name="Torch2" parent="Torches" instance=ExtResource("5")]
+position = Vector3(4, 0, -12)
+rotation = Vector3(0, 0, 0)
+Radius = 12.0
+
+[node name="Torch3" parent="Torches" instance=ExtResource("5")]
+position = Vector3(-6, 0, -5)
+rotation = Vector3(0, 1.57, 0)
+Radius = 12.0
+
+[node name="Torch4" parent="Torches" instance=ExtResource("5")]
+position = Vector3(6, 0, -5)
+rotation = Vector3(0, -1.57, 0)
+Radius = 12.0
+
+[node name="Torch5" parent="Torches" instance=ExtResource("5")]
+position = Vector3(-18, 0, -42)
+rotation = Vector3(0, 1.57, 0)
+Radius = 12.0
+
+[node name="Torch6" parent="Torches" instance=ExtResource("5")]
+position = Vector3(18, 0, -42)
+rotation = Vector3(0, -1.57, 0)
+Radius = 12.0
+
+[node name="Torch7" parent="Torches" instance=ExtResource("5")]
+position = Vector3(-18, 0, -30)
+rotation = Vector3(0, 1.57, 0)
+Radius = 12.0
+
+[node name="Torch8" parent="Torches" instance=ExtResource("5")]
+position = Vector3(18, 0, -30)
+rotation = Vector3(0, -1.57, 0)
+Radius = 12.0
+
+[node name="Torch9" parent="Torches" instance=ExtResource("5")]
+position = Vector3(-18, 0, -18)
+rotation = Vector3(0, 1.57, 0)
+Radius = 12.0
+
+[node name="Torch10" parent="Torches" instance=ExtResource("5")]
+position = Vector3(18, 0, -18)
+rotation = Vector3(0, -1.57, 0)
+Radius = 12.0
+
+[node name="Torch11" parent="Torches" instance=ExtResource("5")]
+position = Vector3(-12, 0, -48)
+rotation = Vector3(0, 0, 0)
+Radius = 12.0
+
+[node name="Torch12" parent="Torches" instance=ExtResource("5")]
+position = Vector3(0, 0, -48)
+rotation = Vector3(0, 0, 0)
+Radius = 12.0
+
+[node name="Torch13" parent="Torches" instance=ExtResource("5")]
+position = Vector3(12, 0, -48)
+rotation = Vector3(0, 0, 0)
+Radius = 12.0
+
+[node name="Torch14" parent="Torches" instance=ExtResource("5")]
+position = Vector3(-10, 0, -12)
+rotation = Vector3(0, 3.14159, 0)
+Radius = 12.0
+
+[node name="Torch15" parent="Torches" instance=ExtResource("5")]
+position = Vector3(10, 0, -12)
+rotation = Vector3(0, 3.14159, 0)
+Radius = 12.0

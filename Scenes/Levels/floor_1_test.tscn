@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://ih47vbc7x5vv"]
+[gd_scene load_steps=22 format=3 uid="uid://ih47vbc7x5vv"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://8s02ryhciqya" path="res://Scenes/floor_1/corridor_02.tscn" id="5_kkghi"]
@@ -17,6 +17,9 @@
 [ext_resource type="Script" path="res://Scenes/Combat/RoomEncounter.cs" id="15_spawn"]
 [ext_resource type="Script" path="res://Scenes/Combat/CombatHud.cs" id="16_ui"]
 [ext_resource type="Script" path="res://Scenes/Combat/FloorProgress.cs" id="17_progress"]
+[ext_resource type="PackedScene" path="res://Scenes/Enemies/KnightOfRuin.tscn" id="boss_1"]
+[ext_resource type="PackedScene" path="res://Scenes/BossRoom.tscn" id="boss_room"]
+[ext_resource type="PackedScene" path="res://Scenes/FloorExit.tscn" id="exit"]
 
 [sub_resource type="Environment" id="Environment_715uw"]
 ambient_light_source = 2
@@ -393,9 +396,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, 80)
 [node name="FloorProgress" type="Node" parent="."]
 script = ExtResource("17_progress")
 
+[node name="BossRoom" parent="." node_paths=PackedStringArray("Progress") instance=ExtResource("boss_room")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -72)
+Progress = NodePath("../FloorProgress")
+BossScene = ExtResource("boss_1")
+
+[node name="FloorExit" parent="BossRoom" instance=ExtResource("exit")]
+NextScene = "res://Scenes/Levels/floor_2_test.tscn"
+
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="CombatHud" type="Control" parent="HUD" node_paths=PackedStringArray("Hero", "Progress")]
+[node name="CombatHud" type="Control" parent="HUD" node_paths=PackedStringArray("Hero", "Progress", "Arena")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -406,3 +417,4 @@ mouse_filter = 2
 script = ExtResource("16_ui")
 Hero = NodePath("../../CharacterBody3D")
 Progress = NodePath("../../FloorProgress")
+Arena = NodePath("../../BossRoom")

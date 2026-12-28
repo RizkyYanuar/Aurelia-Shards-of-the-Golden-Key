@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Scenes/TorchManager.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/EntryCorridor.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/dinding_menara.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/wall_torch.tscn" id="5"]
+[ext_resource type="Script" path="res://Scenes/Combat/FloorProgress.cs" id="6"]
+[ext_resource type="Script" path="res://Scenes/Combat/CombatHud.cs" id="7"]
+
+[sub_resource type="Environment" id="Crypt"]
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.55, 0.82, 1)
+ambient_light_energy = 0.55
+
+[node name="CryptOfAshes" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Crypt")
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector3(0, 1, -4)
+
+[node name="EntryCorridor" parent="." instance=ExtResource("3")]
+
+[node name="BackWall" parent="." instance=ExtResource("4")]
+
+[node name="TemporaryEndWall" parent="." instance=ExtResource("4")]
+position = Vector3(0, 0, -16)
+
+[node name="TorchLeft" parent="." instance=ExtResource("5")]
+position = Vector3(-2, 0, -6)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="TorchRight" parent="." instance=ExtResource("5")]
+position = Vector3(2, 0, -12)
+rotation = Vector3(0, -1.570796, 0)
+
+[node name="FloorProgress" type="Node" parent="."]
+script = ExtResource("6")
+Floor = 2
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CombatHud" type="Control" parent="HUD" node_paths=PackedStringArray("Hero", "Progress")]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("7")
+Hero = NodePath("../../Player")
+Progress = NodePath("../../FloorProgress")
+Objective = "Crypt of Ashes"
