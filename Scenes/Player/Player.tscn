@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Combat/SwordHitbox.cs" id="4_hit"]
+
+[ext_resource type="Script" path="res://Scenes/Levels/PlayerController.cs" id="1_controller"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/Knight.tscn" id="2_knight"]
+[ext_resource type="Script" path="res://Scenes/Levels/CameraController.cs" id="3_camera"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule_player"]
+radius = 0.5
+height = 2.0
+
+[node name="Player" type="CharacterBody3D"]
+collision_mask = 3
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Capsule_player")
+
+[node name="Facing" type="Node3D" parent="."]
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Knight" parent="Facing" instance=ExtResource("2_knight")]
+position = Vector3(0, -1.02, 0)
+scale = Vector3(0.825, 0.825, 0.825)
+
+[node name="SwordHitbox" type="Node" parent="." node_paths=PackedStringArray("Rig")]
+script = ExtResource("4_hit")
+Rig = NodePath("../Facing/Knight/Ksatria_Root_Rig/Skeleton3D")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+rotation = Vector3(-0.22, 0, 0)
+position = Vector3(0, 0.65, 0)
+spring_length = 4.5
+margin = 0.12
+script = ExtResource("3_camera")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+current = true

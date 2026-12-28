@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Combat/EnemyBody.cs" id="1_enemy"]
+[ext_resource type="PackedScene" uid="uid://cywq0flwlgk6i" path="res://assets/characters/Skeleton.glb" id="2_model"]
+
+[ext_resource type="Script" path="res://Scenes/Combat/MeleeAI.cs" id="3_ai"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.42
+height = 1.95
+
+[node name="Skeleton" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.975, 0)
+shape = SubResource("Body")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Skeleton_Root" parent="Model" index="0"]
+visible = false
+
+[node name="Health" type="Label3D" parent="."]
+position = Vector3(0, 2.25, 0)
+billboard = 1
+font_size = 38
+pixel_size = 0.0035
+outline_size = 10
+visibility_range_end = 14.0
+text = "Skeleton  100/100"
+
+[node name="MeleeAI" type="Node" parent="."]
+script = ExtResource("3_ai")
+
+[editable path="Model"]
+
