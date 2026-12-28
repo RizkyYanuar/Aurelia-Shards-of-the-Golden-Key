@@ -1,0 +1,192 @@
+[gd_scene load_steps=5 format=3 uid="uid://74abkt6wk6t7"]
+
+[ext_resource type="Script" path="res://Scenes/Combat/EnemyBody.cs" id="1_enemy"]
+[ext_resource type="Script" path="res://Scenes/Combat/MeleeAI.cs" id="3_ai"]
+[ext_resource type="PackedScene" uid="uid://d2q4jmenmsqh" path="res://assets/characters/Slime.glb" id="3_ft0ti"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ujgh1"]
+radius = 0.815
+height = 1.63
+
+[node name="Slime" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_enemy")
+MaxHealth = 50
+DisplayName = "Slime"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("CapsuleShape3D_ujgh1")
+
+[node name="Health" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+visibility_range_end = 14.0
+pixel_size = 0.0035
+billboard = 1
+text = "Slime  50/50
+"
+font_size = 38
+outline_size = 10
+
+[node name="MeleeAI" type="Node" parent="."]
+script = ExtResource("3_ai")
+Detection = 12.0
+Speed = 2.5
+Reach = 1.5
+Damage = 5
+Cooldown = 1.5
+
+[node name="Model" parent="." instance=ExtResource("3_ft0ti")]
+
+[node name="Slime_Alas" parent="Model/Slime_Horor_Root" index="0"]
+visible = false
+
+[node name="Tentakel_Belakang_L" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="0"]
+transform = Transform3D(-0.767805, -0.306933, 0.112638, -0.210806, 0.85258, 0.293932, 0.196053, -0.285308, 0.757177, -0.34, 0.88, -0.4)
+
+[node name="Tentakel_Kiri_Besar" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="1"]
+transform = Transform3D(-0.845856, -0.390596, 0.403615, -0.434966, 0.99562, -0.143458, 0.308761, 0.332531, 0.903612, -0.64, 0.58, -0.1)
+
+[node name="Tentakel_Belakang_R" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="2"]
+transform = Transform3D(0.791502, 0.338467, -0.0992104, -0.234902, 0.859979, 0.333098, 0.202104, -0.326002, 0.775695, 0.32, 0.86, -0.42)
+
+[node name="Tentakel_Kanan_Besar" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="3"]
+transform = Transform3D(0.857731, 0.362781, -0.405933, -0.40776, 1.03309, -0.16347, 0.313096, 0.351597, 0.899164, 0.62, 0.55, -0.12)
+
+[node name="Duri_1" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="4"]
+transform = Transform3D(1, 0, 0, 0, 0.898794, 0.438371, 0, -0.438371, 0.898794, 0, 1.26, -0.32)
+
+[node name="Tengkorak_Dalam" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="5"]
+transform = Transform3D(0.808307, -0.184803, 0.559006, 0.389418, 0.879923, -0.272192, -0.44158, 0.437702, 0.783214, 0.2, 0.88, -0.08)
+
+[node name="Air_Liur_1" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="6"]
+transform = Transform3D(1, 0, 0, 0, -1, -7.45058e-08, 0, 7.45058e-08, -1, -0.2, 0.3, 0.99)
+
+[node name="Air_Liur_2" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="7"]
+transform = Transform3D(1, 0, 0, 0, -1, -7.45058e-08, 0, 7.45058e-08, -1, 0.21, 0.29, 0.99)
+
+[node name="Air_Liur_3" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="8"]
+transform = Transform3D(1, 0, 0, 0, -1, -7.45058e-08, 0, 7.45058e-08, -1, 0.02, 0.16, 0.99)
+
+[node name="Bibir_Atas_L" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="9"]
+transform = Transform3D(0.969846, -0.16029, 0.18359, 0.173648, 0.983036, -0.0590529, -0.17101, 0.0891523, 0.981228, -0.2, 0.535, 0.95)
+
+[node name="Bibir_Atas_R" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="10"]
+transform = Transform3D(0.969846, 0.16029, -0.18359, -0.173648, 0.983036, -0.0590529, 0.17101, 0.0891523, 0.981228, 0.2, 0.535, 0.95)
+
+[node name="Bibir_Bawah_L" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="11"]
+transform = Transform3D(0.955555, 0.248231, 0.159049, -0.241922, 0.96855, -0.0581827, -0.16849, 0.0171192, 0.985555, -0.19, 0.205, 0.95)
+
+[node name="Bibir_Bawah_R" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="12"]
+transform = Transform3D(0.955555, -0.248231, -0.159049, 0.241922, 0.96855, -0.0581827, 0.16849, 0.0171192, 0.985555, 0.19, 0.205, 0.95)
+
+[node name="Duri_2" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="13"]
+transform = Transform3D(0.882948, 0.441159, 0.160569, -0.469472, 0.829699, 0.301986, -5.96046e-08, -0.34202, 0.939693, 0.38, 1.08, -0.24)
+
+[node name="Duri_3" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="14"]
+transform = Transform3D(0.882948, -0.441159, -0.160569, 0.469472, 0.829699, 0.301986, 5.96046e-08, -0.34202, 0.939693, -0.38, 1.1, -0.24)
+
+[node name="Duri_4" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="15"]
+transform = Transform3D(0.669131, 0.698328, -0.25417, -0.743145, 0.628777, -0.228856, 5.96046e-08, 0.34202, 0.939693, 0.76, 0.26, 0.08)
+
+[node name="Duri_5" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="16"]
+transform = Transform3D(0.669131, -0.698328, 0.25417, 0.743145, 0.628777, -0.228856, -5.96046e-08, 0.34202, 0.939693, -0.76, 0.26, 0.08)
+
+[node name="Inti_Merah" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="17"]
+transform = Transform3D(0.865219, 0.3869, 0.31891, -0.342898, 0.920648, -0.186625, -0.365809, 0.0521176, 0.92923, 0, 0.56, -0.02)
+
+[node name="Mata_Kecil_1" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="18"]
+transform = Transform3D(1, 0, 0, 0, 0.988771, -0.149438, 0, 0.149438, 0.988771, 0, 1.04, 0.68)
+
+[node name="Mata_Kecil_2" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="19"]
+transform = Transform3D(1, 0, 0, 0, 0.988771, -0.149438, 0, 0.149438, 0.988771, -0.42, 0.92, 0.66)
+
+[node name="Mata_Kecil_3" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="20"]
+transform = Transform3D(1, 0, 0, 0, 0.988771, -0.149438, 0, 0.149438, 0.988771, 0.44, 0.94, 0.64)
+
+[node name="Mata_Kecil_4" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="21"]
+transform = Transform3D(1, 0, 0, 0, 0.988771, -0.149438, 0, 0.149438, 0.988771, 0.14, 1.16, 0.64)
+
+[node name="Mata_Utama_Kanan" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="22"]
+transform = Transform3D(0.848744, 0.380256, -0.367478, -0.469472, 0.861666, -0.192685, 0.243373, 0.336061, 0.909853, 0.26, 0.78, 0.815)
+
+[node name="Mata_Utama_Kiri" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="23"]
+transform = Transform3D(0.848744, -0.380256, 0.367478, 0.469472, 0.861666, -0.192685, -0.243373, 0.336061, 0.909853, -0.26, 0.78, 0.815)
+
+[node name="Mulut_Dalam_Merah" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="24"]
+transform = Transform3D(1, 0, 0, 0, 0.998201, -0.059964, 0, 0.059964, 0.998201, 0, 0.32, 0.93)
+
+[node name="Mulut_Rongga" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="25"]
+transform = Transform3D(1, 0, 0, 0, 0.998201, -0.059964, 0, 0.059964, 0.998201, 0, 0.37, 0.89)
+
+[node name="Rongga_Mata_Kanan" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="26"]
+transform = Transform3D(0.863976, 0.351081, -0.360954, -0.438371, 0.877131, -0.196143, 0.247741, 0.327695, 0.911724, 0.26, 0.78, 0.78)
+
+[node name="Rongga_Mata_Kiri" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="27"]
+transform = Transform3D(0.863976, -0.351081, 0.360954, 0.438371, 0.877131, -0.196143, -0.247741, 0.327695, 0.911724, -0.26, 0.78, 0.78)
+
+[node name="Slime_Badan" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="28"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.45058e-08, 0, 7.45058e-08, 1, 0, -1.08033e-07, 6.90488e-09)
+
+[node name="Taring_Atas_1" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="29"]
+transform = Transform3D(0.978148, -0.205888, 0.0289357, -0.207912, -0.968629, 0.136132, 2.70084e-08, -0.139173, -0.990268, -0.3, 0.463, 0.95)
+
+[node name="Taring_Atas_2" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="30"]
+transform = Transform3D(0.994522, -0.103511, 0.0145476, -0.104528, -0.984844, 0.138411, 1.30385e-08, -0.139173, -0.990268, -0.2, 0.422, 0.96)
+
+[node name="Taring_Atas_3" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="31"]
+transform = Transform3D(0.999391, -0.0345599, 0.00485707, -0.0348995, -0.989665, 0.139088, 3.25963e-09, -0.139173, -0.990268, -0.09, 0.4554, 0.971)
+
+[node name="Taring_Atas_4" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="32"]
+transform = Transform3D(1, 0, 0, 0, -0.990268, 0.139173, 0, -0.139173, -0.990268, 0, 0.44, 0.98)
+
+[node name="Taring_Atas_5" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="33"]
+transform = Transform3D(0.999391, 0.0345599, -0.00485707, 0.0348995, -0.989665, 0.139088, -3.25963e-09, -0.139173, -0.990268, 0.1, 0.456, 0.97)
+
+[node name="Taring_Atas_6" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="34"]
+transform = Transform3D(0.994522, 0.103511, -0.0145476, 0.104528, -0.984844, 0.138411, -1.30385e-08, -0.139173, -0.990268, 0.21, 0.4176, 0.959)
+
+[node name="Taring_Atas_7" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="35"]
+transform = Transform3D(0.978148, 0.205888, -0.0289357, 0.207912, -0.968629, 0.136132, -2.70084e-08, -0.139173, -0.990268, 0.31, 0.4636, 0.949)
+
+[node name="Taring_Bawah_1" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="36"]
+transform = Transform3D(0.990268, -0.137819, -0.0193692, 0.139173, 0.980631, 0.137819, 1.49012e-08, -0.139173, 0.990268, -0.25, 0.315, 0.955)
+
+[node name="Taring_Bawah_2" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="37"]
+transform = Transform3D(0.99863, -0.0518267, -0.00728376, 0.052336, 0.988911, 0.138982, 9.77889e-09, -0.139173, 0.990268, -0.14, 0.2862, 0.966)
+
+[node name="Taring_Bawah_3" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="38"]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, -0.04, 0.2982, 0.976)
+
+[node name="Taring_Bawah_4" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="39"]
+transform = Transform3D(0.999391, 0.0345599, 0.00485708, -0.0348995, 0.989665, 0.139088, -3.49246e-09, -0.139173, 0.990268, 0.06, 0.2848, 0.974)
+
+[node name="Taring_Bawah_5" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="40"]
+transform = Transform3D(0.996195, 0.0863075, 0.0121297, -0.0871557, 0.9865, 0.138643, -6.98492e-09, -0.139173, 0.990268, 0.16, 0.3128, 0.964)
+
+[node name="Taring_Bawah_6" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="41"]
+transform = Transform3D(0.984808, 0.171958, 0.0241672, -0.173648, 0.975224, 0.137059, -1.30385e-08, -0.139173, 0.990268, 0.26, 0.3058, 0.954)
+
+[node name="Tulang_Dalam_1" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="42"]
+transform = Transform3D(0.641709, 0.746299, 0.176767, -0.717356, 0.665589, -0.205891, -0.27131, 0.00531748, 0.962477, -0.28, 0.74, -0.12)
+
+[node name="Tulang_Dalam_2" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="43"]
+transform = Transform3D(0.838387, 0.536939, -0.0938335, -0.479426, 0.808307, 0.341747, 0.259343, -0.24153, 0.935096, -0.26, 0.34, -0.04)
+
+[node name="Genangan_1" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="44"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0, 0.016, 0)
+
+[node name="Genangan_2" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="45"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0.76, 0.013, 0.52)
+
+[node name="Genangan_3" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="46"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, -0.82, 0.013, 0.4)
+
+[node name="Genangan_4" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="47"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, 0.46, 0.013, -0.78)
+
+[node name="Genangan_5" parent="Model/Slime_Horor_Root_Rig/Skeleton3D" index="48"]
+transform = Transform3D(1, 0, 0, 0, 1, -7.54979e-08, 0, 7.54979e-08, 1, -0.56, 0.013, -0.72)
+
+[editable path="Model"]

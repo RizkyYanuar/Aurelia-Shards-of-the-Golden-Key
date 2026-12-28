@@ -10,6 +10,7 @@ public partial class MeleeAI : Node
     [Export(PropertyHint.Range,"0,1")] public float Impact = 0.48f;
     private EnemyBody _body;
     private PlayerController _player;
+    private float _contactDistance;
     private RoomEncounter _room;
     private AnimationPlayer _anim;
     private float _cooldown, _swing, _duration, _scan;
@@ -47,8 +48,14 @@ public partial class MeleeAI : Node
         _cooldown -= dt;
         _scan -= dt;
         if (!_alert && _scan > 0) return;
-        _player ??= GetTree().GetFirstNodeInGroup("hero") as PlayerController;
-        if (_player == null) return;
+        if (_player == null)
+        {
+            _player = GetTree().GetFirstNodeInGroup("hero") as PlayerController;
+            if (_player == null) return;
+            if (_body.GetNode<CollisionShape3D>("CollisionShape3D").Shape is CapsuleShape3D mob &&
+                _player.GetNode<CollisionShape3D>("CollisionShape3D").Shape is CapsuleShape3D hero)
+                _contactDistance = mob.Radius + hero.Radius;
+        }
         var dir = _player.GlobalPosition - _body.GlobalPosition;
         dir.Y = 0;
         float distance = dir.Length();
@@ -79,7 +86,9 @@ public partial class MeleeAI : Node
             return;
         }
         _body.Rotation = Vector3.Up * Mathf.Atan2(dir.X,dir.Z);
-        if (distance > Reach*0.86f)
+        // Leave space for physics separation without extending the actual hit range.
+        float startRange = Mathf.Clamp(Reach * 0.86f, Mathf.Min(_contactDistance + 0.05f, Reach), Reach);
+        if (distance > startRange)
         {
             Play("Chase");
             _body.Velocity = dir.Normalized()*Speed;
