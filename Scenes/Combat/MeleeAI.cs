@@ -12,6 +12,9 @@ public partial class MeleeAI : Node
     private PlayerController _player;
     private float _contactDistance;
     private RoomEncounter _room;
+    private BossRoom _arena;
+    private bool InRoom() => _room?.Contains(_player.GlobalPosition)
+        ?? _arena?.InsideArena(_player.GlobalPosition) ?? true;
     private AnimationPlayer _anim;
     private float _cooldown, _swing, _duration, _scan;
     private bool _pending, _alert;
@@ -21,6 +24,7 @@ public partial class MeleeAI : Node
     {
         _body = GetParent<EnemyBody>();
         _room = _body.GetParent() as RoomEncounter;
+        _arena = _body.GetParent() as BossRoom;
         _anim = _body.GetNode<AnimationPlayer>("Model/AnimationPlayer");
         _anim.GetAnimation("Chase").LoopMode = Animation.LoopModeEnum.Linear;
         _duration = _anim.GetAnimation("Attack").Length;
@@ -62,7 +66,7 @@ public partial class MeleeAI : Node
         if (_scan <= 0)
         {
             _scan = 0.2f;
-            _alert = (_room?.Contains(_player.GlobalPosition) ?? true)
+            _alert = InRoom()
                 && distance <= Detection * (_alert ? 1.5f : 1f) && VisibleTarget();
         }
         if (!_alert || _player.Health <= 0)
@@ -80,7 +84,7 @@ public partial class MeleeAI : Node
             {
                 _pending = false;
                 if (distance <= Reach && _body.GlobalBasis.Z.Dot(dir.Normalized()) > 0.45f
-                    && (_room?.Contains(_player.GlobalPosition) ?? true) && VisibleTarget())
+                    && InRoom() && VisibleTarget())
                     _player.TakeDamage(Damage);
             }
             return;

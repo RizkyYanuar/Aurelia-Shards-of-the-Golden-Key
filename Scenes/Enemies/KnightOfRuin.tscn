@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scenes/Combat/EnemyBody.cs" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/boss_penjaga.glb" id="2"]
+[ext_resource type="Script" path="res://Scenes/Combat/MeleeAI.cs" id="3"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.78
+height = 3.2
+
+[node name="KnightOfRuin" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1")
+MaxHealth = 400
+DisplayName = "Knight of Ruin"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Body")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="BossPenjaga_Root" parent="Model" index="0"]
+visible = false
+
+[node name="Health" type="Label3D" parent="."]
+position = Vector3(0, 3.85, 0)
+billboard = 1
+pixel_size = 0.004
+font_size = 44
+outline_size = 10
+modulate = Color(1, 0.78, 0.4, 1)
+
+[node name="MeleeAI" type="Node" parent="."]
+script = ExtResource("3")
+Detection = 42.0
+Speed = 3.8
+Reach = 2.45
+Damage = 20
+Cooldown = 2.1
+
+[editable path="Model"]

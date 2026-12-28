@@ -4,9 +4,8 @@ public partial class CombatHud : Control
 {
     [Export] public PlayerController Hero;
     [Export] public FloorProgress Progress;
+    [Export] public BossRoom Arena;
     private CameraController _camera;
-    [Export] public int Floor = 1;
-    [Export] public int Fragments;
     [Export] public string Objective = "Bersihkan 3 ruangan dan kalahkan boss.";
     private readonly Color _gold = new("ffda80"), _soft = new("cbd6e1");
     private readonly StyleBoxFlat _panel = new()
@@ -21,6 +20,7 @@ public partial class CombatHud : Control
         _panel.SetBorderWidthAll(1);
         Hero.HealthChanged += Refresh;
         Progress.Updated += QueueRedraw;
+        if (Arena != null) Arena.BattleUpdated += QueueRedraw;
         _camera = Hero.GetNode<CameraController>("SpringArm3D");
         _camera.LockChanged += QueueRedraw;
         Resized += QueueRedraw;
@@ -49,8 +49,26 @@ public partial class CombatHud : Control
         float width = 232f*Hero.Health/Hero.MaxHealth;
         if (width>0) DrawLine(start,start+Vector2.Right*width,new Color("ec5055"),14,true);
         DrawStyleBox(_panel,new Rect2(floor,new Vector2(322,76)));
-        Line(floor+new Vector2(18,30),$"LANTAI {Floor}    |    FRAGMEN {Fragments}/3",18,_gold);
-        Line(floor+new Vector2(18,56),Objective,14,_soft);
+        Line(floor+new Vector2(18,30),$"LANTAI {Progress.Floor}    |    FRAGMEN {Progress.Fragments}/3",18,_gold);
+        string goal = Objective;
+        if (Arena != null && Progress.ClearedRooms >= Progress.RequiredRooms)
+        {
+            goal = !Arena.Defeated ? "Gerbang boss siap dibuka"
+                : !Arena.HasExit ? "Boss dikalahkan"
+                : Progress.HasShard ? $"Naik tangga ke lantai {Progress.Floor + 1}" : "Ambil fragmen di belakang arena";
+            if (Arena.Open && !Arena.Defeated)
+            {
+                var boss = Arena.Boss;
+                goal = $"Kalahkan {boss.DisplayName}";
+                var center = new Vector2(screen.X/2, 52);
+                var label = $"{boss.DisplayName}   {boss.Health}/{boss.MaxHealth}";
+                DrawString(ThemeDB.FallbackFont,center-Vector2.Right*140,label,HorizontalAlignment.Center,280,18,_gold);
+                var edge = center + new Vector2(-130, 18);
+                DrawLine(edge,edge+Vector2.Right*260,new Color("251824"),10);
+                DrawLine(edge,edge+Vector2.Right*(260f*boss.Health/boss.MaxHealth),new Color("d14636"),10);
+            }
+        }
+        Line(floor+new Vector2(18,56),goal,14,_soft);
         DrawStyleBox(_panel,new Rect2(quest,new Vector2(278,78)));
         Line(quest+new Vector2(18,30),$"◆   RUANGAN   {Progress.ClearedRooms}/{Progress.RequiredRooms}",17,_gold);
         var room = Progress.Current;
