@@ -79,7 +79,7 @@ public partial class CombatHud : Control
         }
         DrawStyleBox(_panel,new Rect2(keys,new Vector2(272,78)));
         Line(keys+new Vector2(18,30),"[ E ] Interaksi   ·   Klik kiri serang",14,Colors.White);
-        Line(keys+new Vector2(18,56),_camera.Locked ? "Shift kiri   ·   Terkunci" : "Shift kiri   ·   Kunci kamera",15,_gold);
+        Line(keys+new Vector2(18,56),_camera.Locked ? "Tahan Q: Lari   ·   Shift kiri: Terkunci" : "Tahan Q: Lari   ·   Shift kiri: Kunci",14,_gold);
         if (_camera.Locked)
         {
             DrawCircle(screen/2, 5, Colors.Black);

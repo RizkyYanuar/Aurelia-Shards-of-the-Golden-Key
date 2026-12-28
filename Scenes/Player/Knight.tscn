@@ -1,4 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="AnimationLibrary" path="res://Scenes/Player/KnightRun.tres" id="3_run"]
 
 [ext_resource type="AnimationLibrary" path="res://Scenes/Player/KnightAnimations.tres" id="2_clips"]
 
@@ -11,5 +13,6 @@ visible = false
 
 [node name="AnimationPlayer" parent="." index="2"]
 libraries = {
-"": ExtResource("2_clips")
+"": ExtResource("2_clips"),
+"Sprint": ExtResource("3_run")
 }
